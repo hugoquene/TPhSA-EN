@@ -4,7 +4,7 @@
 
 ## Introduction
 
-*Prosody* is the collective term for the 'musical' properties of speech, which are typically established not by the sequence of speech sounds, but over larger units of speech (@Nooteboom_1997): these are also termed *suprasegmental* properties (or, *suprasegmentals* as a plural noun, @Lehiste_1970). Among these prosodic properties are: \
+*Prosody* is the collective term for the 'musical' properties of speech, which are typically established not by the sequence of speech sounds, but over larger units of speech [@Nooteboom_1997]: these are also termed *suprasegmental* properties (or, *suprasegmentals* as a plural noun, @Lehiste_1970). Among these prosodic properties are: \
 - the distribution of **pauses**, \
 - speech **tempo** (speed, rate), \
 - **durations** of speech sounds (§\@ref(sec:howtoannotate)), \
@@ -15,17 +15,17 @@
 - **rhythm**, \
 - and **voice quality**. 
 
-Broadly speaking, these properties of everyday speech are seldom captured in regular writing, and we need additional symbols such as *punctuation* (@Parkes_1992), *emoji* and *accented letters* to capture these phonetic properties in writing. (In itself, the existence and widespread use of these additional symbols illustrate the importance of prosody in speech communication.)
+Broadly speaking, these properties of everyday speech are seldom captured in regular writing, and we need additional symbols such as *punctuation* [@Parkes_1992], *emoji* and *accented letters* to capture these phonetic properties in writing. In itself, the existence and widespread use of these additional symbols illustrate the importance of prosody in speech communication.
 
-Unfortunately, there are no simple 1:1 relations between prosodic and acoustic properties. For example, in some languages such as English and Dutch, one syllable in a polysyllabic word carries more *stress* than the others: this linguistic (categorical) property is conveyed by multiple phonetic (gradient) properties: a.o. segment duration, loudness, as well as pitch, in varying degrees of importance. Similarly, *phrasing* is achieved by means of pausing, intonation, and/or tempo changes. And *rhythm* is established by intricate combination of timing (durations) and prominence patterns. In the other direction, the duration of a vowel depends on many linguistic and phonetic factors, such as its position within its phrase and word and syllable, the stress status of the syllable, the accent status of the word, and more (@Klatt_1976). 
+Unfortunately, there are no simple 1:1 relations between prosodic and acoustic properties. For example, in some languages such as English and Dutch, one syllable in a polysyllabic word carries more *stress* than the others: this linguistic (categorical) property is conveyed by multiple phonetic (gradient) properties: a.o. segment duration, loudness, as well as pitch, in varying degrees of importance. Similarly, *phrasing* is achieved by means of pausing, intonation, and/or tempo changes. And *rhythm* is established by intricate combination of timing (durations) and prominence patterns. In the other direction, the duration of a vowel depends on many linguistic and phonetic factors, such as its position within its phrase and word and syllable, the stress status of the syllable, the accent status of the word, and more [@Klatt_1976]. 
 
 In this chapter, we will focus on the measurement and analysis of these prosodic properties of speech. Some of these properties can be manipulated too, as will be discussed in the next chapter. 
 
 ## Pauses and tempo
 
-### Pausing
+### Pausing 
 
-Typical speech contains **pauses**, which may serve multiple functions: (1) pauses are used to demarcate linguistic units in spoken language, (2) pauses occur naturally whenever speakers inhale fresh air, (3) speakers may pause their own speech if they need extra preparation time for what they wish to say, (4) rhetorical purposes. (For a review, see @Fletcher_2010). In practice, these functions may interfere: for example, a speaker may pause *within* a linguistic unit (contra 1), perhaps to select the appropriate word (see Fig.\@ref(fig:s344f5-pausing) for an example). Or a speaker may produce a filled pause (contra 2) for some rhetorical or communicative purpose. 
+Typical speech contains **pauses**, which may serve multiple functions: (1) pauses are used to demarcate linguistic units in spoken language, (2) pauses occur naturally whenever speakers inhale fresh air, (3) speakers may pause their own speech if they need extra preparation time for what they wish to say, (4) rhetorical purposes. (For a review, see @Fletcher_2010). In practice, these functions may interfere: for example, a speaker may pause *within* a linguistic unit (contra 1), perhaps to select the appropriate word (see Fig.\@ref(fig:s344f5-pausing) for an example). Or a speaker may produce a filled pause (contra 2) for some rhetorical or communicative purpose.
 
 Whenever a voiceless plosive (or click) sound is produced, there is a brief silent interval in the speech signal: there is neither voicing at the larynx, nor consonantal sound produced elsewhere in the vocal tract.
 (As an example, see the voiceless plosive [p] in the oscillogram in Fig.\@ref(speech-oscillogram).)
@@ -38,11 +38,11 @@ Pauses are typically measured in their frequency of occurrence and/or in their d
 - number of pauses per minute or per second *of speech* time, 
 - the average (or median) duration of pauses, in seconds or after log-transformation (see §\@ref(sec:logarithm)).
 
-Some pauses are silent, but a speaker may typically produce a so-called "filled pause", filled with a prolonged mid central schwa-like vowel "eh" /ə/ or "er" /ɚ/ or syllabic consonant "um" /m/ (@Clark_FoxTree_2002). The sound being used may convey pragmatic meaning, e.g. about the duration of the upcoming delay (@FoxTree_2001) or about the speaker's desire to hold the floor. Moreover, the filled pause sound may differ (statistically) between languages, and speakers may adjust their filled pause sound to the target language (@deBoer_Quené_Heeren_2022). 
-
-::: {#box-LTSF .praatbox}
+Some pauses are silent, but a speaker may typically produce a so-called "filled pause", filled with a prolonged mid central schwa-like vowel "eh" /ə/ or "er" /ɚ/ or syllabic consonant "um" /m/ @Clark_FoxTree_2002]. The sound being used may convey pragmatic meaning, e.g. about the duration of the upcoming delay [@FoxTree_2001] or about the speaker's desire to hold the floor. Moreover, the filled pause sound may differ (statistically) between languages, and speakers may adjust their filled pause sound to the target language [@deBoer_Quené_Heeren_2022]. 
 
 `Praat` helps us to discriminate between speech and pauses automatically. This task is often called *voice activation detection* (VAD). Here we demonstrate the `LTSF` method of VAD, which looks at the Long Term Spectral Flatness. Typical speech does not have a flat spectrum (e.g. Ch.\@ref(ch-LPC)), so whenever the spectrum is flat (according to some threshold of flatness), it may not be speech. 
+
+::: {#box-LTSF .praatbox}
 
 (1) Open the speech recording to analyze as a Sound object (see §\@ref(sec:praatopen)).
 
@@ -86,7 +86,7 @@ Enter the appropriate tier number and the label for pauses. The total duration o
 
 From the resulting output we can easily calculate the pausing measures for this particular recording:
 
-- 21 pauses in $57.591$ seconds gives 0.36 pauses per second;
+- 21 pauses in $57.591$ seconds gives 0.36 pauses per second of total time;
 - 21 pauses in $49.32$ seconds of speech time gives 0.42 pauses per second of speech time;
 - average duration of pauses is $8.271/21 = 0.393$ s;
 - average duration of speech intervals (between pauses) is $49.32/20 = 2.466$ s;
@@ -108,28 +108,60 @@ The oscillogram and annotation in Fig.\@ref(fig:s344f5-pausing) shows a spoken s
 The durations of the pauses and phrases of the target fragment are listed below. In practice, such tables will contain many more rows of data. 
 
 ```
-1.132 pause 1   1.132  
-1.659 phrase 1          1.659    8
-0.580 pause 2   0.580
-3.603 phrase 2          3.603   13
-6.974 total     1.712   5.262   21
+1.132 pause  1   1.132  
+1.659 phrase 1            1.659    8
+0.580 pause  2   0.580
+3.603 phrase 2            3.603   13
+6.974 total      1.712    5.262   21
 ```
 
+From this table, we may calculate that the **speaking rate** or **speech rate** or **tempo** (including pause time) is 21 syllables in 6.974 seconds, or 3.0 syllables per second. The **articulation rate** (excluding pause time) is 21 syllables in 5.262 seconds, or 4.0 syllables per second. 
 
+In order to measure tempo in syllables per second, we need to count the syllables in a speech fragment. This tedious task may be delegated to a *script*: a set of Praat commands running automatically. Several related scripts are available for measuring tempo: the most recent version is named `tempobyinterval` [@Quené_2022], based on @DeJong_Wempe_2009. The script searches for peaks in the intensity contour. 
 
-From Table X we may calculate that the **speaking rate** or **speech rate** or **tempo** (including pause time) is 21 syllables in 6.974 seconds, or 3.0 syllables per second. The **articulation rate** (excluding pause time) is 21 syllables in 5.262 seconds, or 4.0 syllables per second. 
+Using a web browser, download the script file (e.g.`tempobyinterval.praat`), and save it in a logical place on your computer. 
+
+::: {#box-tempo-script .praatbox}
+(1) In the top menu of Praat, choose `Open script file...` and open the script file that you've just saved. This will open a Script window with its own menu buttons. 
+
+(2) In the Objects window, make sure that two^[Some versions of the script require only a Sound object to be selected.] related objects, Sound and TextGrid, are selected. 
+The TextGrid could be the result of the Praat's speech activity detection, see [the LTSF box](#box-LTSF) above. 
+
+(3) In the top menu bar of the Script window, choose `Run`. 
+
+(4) The script will write results in the Info window, see the example output below for the current example (Fig.\@ref(fig:s344f5-pausing)). 
+
+(5) To save the output from the Info window, choose `File > Save as...`. 
+
+:::
+
+```
+# for entire Sound:
+# sound, textgrid, nsyll (syll), dur (s), tempo (syll/s), ASD (s/syll)
+s344f51_formal_fragment, s344f51_formal_fragment, 18, 6.974, 2.58, 0.387
+# 
+# for intervals on tier 1 (union):
+# sound, textgrid, intervaltier, interval, label, nsyll, dur, tempo (syll/s), ASD (s/syll)
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 1, S, 0, 0.482, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 2, P, 0, 0.660, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 3, S, 7, 1.690, 4.14, 0.241
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 4, P, 0, 0.350, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 5, S, 11, 3.792, 2.90, 0.345
+```
+
+Two notes on using the script `tempobyinterval` for tempo measurements:
+(1) The number of syllables reported by these scripts, and hence the tempo calculated, may deviate from your manual count: the script may have missed weak syllables or may have added spurious syllables; hence some manual correction may be required. 
+(2) The script named `tempobyinterval` currently does not know which `tier` in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then `View`, see §\@ref(sec:textgrids)) and note the tier number of the interval tier you want to use. Then return to the script window, and update line **316** in the script as needed: the command in this line sets the _tier number_ of the target _interval tier_. 
 
 ## Durations
 
 ## Frequency (pitch)
 
-## Intensity (loudness)
+## Intensity
 
 ## Stresses and accents
 
 ## Rhythm
 
 ## Voice quality
-
-TBA
 
