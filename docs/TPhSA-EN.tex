@@ -89,7 +89,7 @@
 
 \title{Tutorial on Phonetics and Speech Analysis}
 \author{true}
-\date{Document compiled 27 Nov 2026 15:57}
+\date{Document compiled 27 Nov 2026 21:41}
 
 \begin{document}
 \maketitle
@@ -1160,13 +1160,9 @@ There are four different basic types of filters, differing in their frequency ch
 \caption{Frequency characteristic of a band-pass filter, with a pass band from 1 to 2 kHz (one octave), and with slopes of -12 dB per octave on both sides.}\label{fig:bandpassfilter}
 \end{figure}
 
--- A tuneable band-pass filter is essential for producing a spectrogram.
+.. A tuneable band-pass filter is essential for producing a \emph{spectrogram} (see Ch.\ref{ch-spectrograms}).
 
-\begin{quote}
-TODO crossref spectrogram
-\end{quote}
-
--- A telephone works as a bandpass filter with a fixed pass band of 300 to 3400 Hz.
+.. A telephone works as a bandpass filter with a fixed pass band of 300 to 3400 Hz.
 
 \begin{itemize}
 \tightlist
@@ -2102,9 +2098,10 @@ s344f51_formal_fragment, s344f51_formal_fragment, 1, 4, P, 0, 0.350, 0, 0
 s344f51_formal_fragment, s344f51_formal_fragment, 1, 5, S, 11, 3.792, 2.90, 0.345
 \end{verbatim}
 
+\protect\phantomsection\label{box-tempobyinterval-script}
 Two notes on using the script \texttt{tempobyinterval} for tempo measurements:
 (1) The number of syllables reported by these scripts, and hence the tempo calculated, may deviate from your manual count: the script may have missed weak syllables or may have added spurious syllables; hence some manual correction may be required.
-(2) The script named \texttt{tempobyinterval} currently does not know which \texttt{tier} in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then \texttt{View}, see §\ref{sec:textgrids}) and note the tier number of the interval tier you want to use. Then return to the script window, and update line \textbf{316} in the script as needed: the command in this line sets the \emph{tier number} of the target \emph{interval tier}.
+(2) The script named \texttt{tempobyinterval} currently does not know which tier in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then \texttt{View}, see §\ref{sec:textgrids}) and note the tier number of the interval tier you want to use. Then return to the script window, and update line \textbf{316} in the script as needed: the command in this line sets the \emph{tier number} of the target \emph{interval tier}.
 
 \section{Durations}\label{durations}
 

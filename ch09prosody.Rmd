@@ -149,9 +149,11 @@ s344f51_formal_fragment, s344f51_formal_fragment, 1, 4, P, 0, 0.350, 0, 0
 s344f51_formal_fragment, s344f51_formal_fragment, 1, 5, S, 11, 3.792, 2.90, 0.345
 ```
 
+::: {#box-tempobyinterval-script .smallprintbox}
 Two notes on using the script `tempobyinterval` for tempo measurements:
 (1) The number of syllables reported by these scripts, and hence the tempo calculated, may deviate from your manual count: the script may have missed weak syllables or may have added spurious syllables; hence some manual correction may be required. 
-(2) The script named `tempobyinterval` currently does not know which `tier` in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then `View`, see §\@ref(sec:textgrids)) and note the tier number of the interval tier you want to use. Then return to the script window, and update line **316** in the script as needed: the command in this line sets the _tier number_ of the target _interval tier_. 
+(2) The script named `tempobyinterval` currently does not know which tier in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then `View`, see §\@ref(sec:textgrids)) and note the tier number of the interval tier you want to use. Then return to the script window, and update line **316** in the script as needed: the command in this line sets the _tier number_ of the target _interval tier_. 
+:::
 
 ## Durations
 

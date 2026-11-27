@@ -434,9 +434,11 @@ s344f51_formal_fragment, s344f51_formal_fragment, 1, 2, P, 0, 0.660, 0, 0
 s344f51_formal_fragment, s344f51_formal_fragment, 1, 3, S, 7, 1.690, 4.14, 0.241
 s344f51_formal_fragment, s344f51_formal_fragment, 1, 4, P, 0, 0.350, 0, 0
 s344f51_formal_fragment, s344f51_formal_fragment, 1, 5, S, 11, 3.792, 2.90, 0.345</code></pre>
+<div id="box-tempobyinterval-script" class="smallprintbox">
 <p>Two notes on using the script <code>tempobyinterval</code> for tempo measurements:
 (1) The number of syllables reported by these scripts, and hence the tempo calculated, may deviate from your manual count: the script may have missed weak syllables or may have added spurious syllables; hence some manual correction may be required.
-(2) The script named <code>tempobyinterval</code> currently does not know which <code>tier</code> in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then <code>View</code>, see §<a href="ch-annotation.html#sec:textgrids">7.2</a>) and note the tier number of the interval tier you want to use. Then return to the script window, and update line <strong>316</strong> in the script as needed: the command in this line sets the <em>tier number</em> of the target <em>interval tier</em>.</p>
+(2) The script named <code>tempobyinterval</code> currently does not know which tier in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then <code>View</code>, see §<a href="ch-annotation.html#sec:textgrids">7.2</a>) and note the tier number of the interval tier you want to use. Then return to the script window, and update line <strong>316</strong> in the script as needed: the command in this line sets the <em>tier number</em> of the target <em>interval tier</em>.</p>
+</div>
 </div>
 </div>
 <div id="durations" class="section level2 hasAnchor" number="9.3">

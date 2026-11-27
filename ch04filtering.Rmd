@@ -81,11 +81,11 @@ segments(x0=ffl, y1=0, x1=ffh, y=0, col="darkviolet", lwd=4)
 segments(x0=ffh, y0=0, x1=16000, y1=-36, col="darkviolet", lwd=4)
 # segments(x0=0,y0=+3,x1=1000-155,y1=+3, col="darkred", lwd=4)
 ```
--- A tuneable band-pass filter is essential for producing a spectrogram.
 
-> TODO crossref spectrogram
 
--- A telephone works as a bandpass filter with a fixed pass band of 300 to 3400 Hz.  
+  .. A tuneable band-pass filter is essential for producing a _spectrogram_ (see Ch.\@ref(ch-spectrograms)). 
+
+  .. A telephone works as a bandpass filter with a fixed pass band of 300 to 3400 Hz.  
 
 - **band-reject** or **notch filters** (Fig.\@ref(fig:bandrejectfilter)) again do the reverse: they attenuate frequencies within a certain frequency band, and allow frequencies outside this band to pass through.
 
