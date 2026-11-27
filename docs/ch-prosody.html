@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 9 Prosody | Tutorial on Phonetics and Speech Analysis</title>
+  <meta name="description" content="Chapter 9 Prosody | Tutorial on Phonetics and Speech Analysis." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 9 Prosody | Tutorial on Phonetics and Speech Analysis" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Chapter 9 Prosody | Tutorial on Phonetics and Speech Analysis." />
+  <meta name="github-repo" content="rstudio/TPhSA" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 9 Prosody | Tutorial on Phonetics and Speech Analysis" />
+  
+  <meta name="twitter:description" content="Chapter 9 Prosody | Tutorial on Phonetics and Speech Analysis." />
+  
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="ch-LPC.html"/>
+<link rel="next" href="app-saywhat.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Tutorial on Phonetics and Speech Analysis</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#aims"><i class="fa fa-check"></i>Aims</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#under-construction"><i class="fa fa-check"></i>Under construction</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#how-to-use-this-tutorial"><i class="fa fa-check"></i>How to use this tutorial</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#questions"><i class="fa fa-check"></i>Questions</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#recommended-software"><i class="fa fa-check"></i>Recommended software</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#instructions-for-using-praat"><i class="fa fa-check"></i>Instructions for using <code>Praat</code></a></li>
+</ul></li>
+<li class="chapter" data-level="0.1" data-path="index.html"><a href="index.html#sec:textbooks"><i class="fa fa-check"></i><b>0.1</b> Recommended textbooks</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#structure-of-this-tutorial"><i class="fa fa-check"></i>Structure of this tutorial</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#details"><i class="fa fa-check"></i>Details</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#license"><i class="fa fa-check"></i>License</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i>Citation</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#history"><i class="fa fa-check"></i>History</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#acknowledgements"><i class="fa fa-check"></i>Acknowledgements</a></li>
+</ul></li>
+<li class="part"><span><b>Part I: Sounds</b></span></li>
+<li class="chapter" data-level="1" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html"><i class="fa fa-check"></i><b>1</b> Sound waves</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sound"><i class="fa fa-check"></i><b>1.1</b> Sound</a></li>
+<li class="chapter" data-level="1.2" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:soundwave"><i class="fa fa-check"></i><b>1.2</b> Sound wave</a></li>
+<li class="chapter" data-level="1.3" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#acoustic-media"><i class="fa fa-check"></i><b>1.3</b> Acoustic media</a></li>
+<li class="chapter" data-level="1.4" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:speedofsound"><i class="fa fa-check"></i><b>1.4</b> The speed of sound</a></li>
+<li class="chapter" data-level="1.5" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:pressure"><i class="fa fa-check"></i><b>1.5</b> Pressure</a></li>
+<li class="chapter" data-level="" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#questions-1"><i class="fa fa-check"></i>Questions</a>
+<ul>
+<li class="chapter" data-level="" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#question-1.1"><i class="fa fa-check"></i>Question 1.1</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:oscillogram"><i class="fa fa-check"></i><b>1.6</b> Oscillogram</a></li>
+<li class="chapter" data-level="1.7" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:periodicity"><i class="fa fa-check"></i><b>1.7</b> Periodic and aperiodic sounds</a></li>
+<li class="chapter" data-level="1.8" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:keypropertiessound"><i class="fa fa-check"></i><b>1.8</b> Key properties of a sound wave</a>
+<ul>
+<li class="chapter" data-level="1.8.1" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:frequency"><i class="fa fa-check"></i><b>1.8.1</b> Frequency</a></li>
+<li class="chapter" data-level="1.8.2" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:amplitude"><i class="fa fa-check"></i><b>1.8.2</b> Amplitude</a></li>
+<li class="chapter" data-level="1.8.3" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:intensity"><i class="fa fa-check"></i><b>1.8.3</b> Energy, power, intensity</a></li>
+<li class="chapter" data-level="1.8.4" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:phase"><i class="fa fa-check"></i><b>1.8.4</b> Phase</a></li>
+<li class="chapter" data-level="1.8.5" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:wavelength"><i class="fa fa-check"></i><b>1.8.5</b> Wavelength</a></li>
+</ul></li>
+<li class="chapter" data-level="1.9" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#sec:praatintro"><i class="fa fa-check"></i><b>1.9</b> How to work with <code>Praat</code></a>
+<ul>
+<li class="chapter" data-level="" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#objects"><i class="fa fa-check"></i>Objects</a></li>
+<li class="chapter" data-level="" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#picture-window"><i class="fa fa-check"></i>Picture window</a></li>
+</ul></li>
+<li class="chapter" data-level="1.10" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#how-to-draw-an-oscillogram"><i class="fa fa-check"></i><b>1.10</b> How to draw an oscillogram</a>
+<ul>
+<li class="chapter" data-level="1.10.1" data-path="ch-soundwaves.html"><a href="ch-soundwaves.html#open-an-audio-file"><i class="fa fa-check"></i><b>1.10.1</b> Open an audio file</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html"><i class="fa fa-check"></i><b>2</b> Converting sound to bytes</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:ADCoverview"><i class="fa fa-check"></i><b>2.1</b> Overview</a></li>
+<li class="chapter" data-level="2.2" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:microphone"><i class="fa fa-check"></i><b>2.2</b> How to handle a microphone</a></li>
+<li class="chapter" data-level="2.3" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#key-parameters-in-ad-conversion"><i class="fa fa-check"></i><b>2.3</b> Key parameters in AD conversion</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:samplingfrequency"><i class="fa fa-check"></i><b>2.3.1</b> Sampling frequency</a></li>
+<li class="chapter" data-level="2.3.2" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#amplitude-resolution"><i class="fa fa-check"></i><b>2.3.2</b> Amplitude resolution</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:howtorecordsound"><i class="fa fa-check"></i><b>2.4</b> How to record a sound</a>
+<ul>
+<li class="chapter" data-level="2.4.4" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#on-your-computer-using-praat"><i class="fa fa-check"></i><b>2.4.4</b> On your computer, using <code>Praat</code></a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:playback"><i class="fa fa-check"></i><b>2.5</b> How to play back a digital sound</a></li>
+<li class="chapter" data-level="2.6" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:whattosay"><i class="fa fa-check"></i><b>2.6</b> What to say?</a></li>
+<li class="chapter" data-level="2.7" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#how-to-manipulate-and-edit-a-digital-sound"><i class="fa fa-check"></i><b>2.7</b> How to manipulate and edit a digital sound</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#scale"><i class="fa fa-check"></i><b>2.7.1</b> Scale</a></li>
+<li class="chapter" data-level="2.7.2" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:praatsoundeditor"><i class="fa fa-check"></i><b>2.7.2</b> Excise part of a sound recording</a></li>
+<li class="chapter" data-level="2.7.3" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:fades"><i class="fa fa-check"></i><b>2.7.3</b> Fades</a></li>
+<li class="chapter" data-level="2.7.4" data-path="ch-soundtobytes.html"><a href="ch-soundtobytes.html#sec:concatenate"><i class="fa fa-check"></i><b>2.7.4</b> Concatenate</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html"><i class="fa fa-check"></i><b>3</b> Complex sounds and spectra</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#sec:FTintro"><i class="fa fa-check"></i><b>3.1</b> Introduction</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#timbre"><i class="fa fa-check"></i><b>3.1.1</b> Timbre</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#sec:spectrum"><i class="fa fa-check"></i><b>3.2</b> Spectrum</a>
+<ul>
+<li class="chapter" data-level="" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#questions-2"><i class="fa fa-check"></i>Questions</a></li>
+<li class="chapter" data-level="3.2.1" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#how-to-obtain-a-spectrum"><i class="fa fa-check"></i><b>3.2.1</b> How to obtain a spectrum</a></li>
+<li class="chapter" data-level="3.2.2" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#sec:spectralslice"><i class="fa fa-check"></i><b>3.2.2</b> How to obtain a spectral ‘slice’</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#spectra-of-aperiodic-sounds"><i class="fa fa-check"></i><b>3.3</b> Spectra of aperiodic sounds</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#sec:noise"><i class="fa fa-check"></i><b>3.3.1</b> Noise</a></li>
+<li class="chapter" data-level="3.3.2" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#sec:impulses"><i class="fa fa-check"></i><b>3.3.2</b> Impulses</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="complex-sounds-and-spectra.html"><a href="complex-sounds-and-spectra.html#sec:envelope"><i class="fa fa-check"></i><b>3.4</b> Envelope</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="ch-filtering.html"><a href="ch-filtering.html"><i class="fa fa-check"></i><b>4</b> Filtering</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="ch-filtering.html"><a href="ch-filtering.html#introduction"><i class="fa fa-check"></i><b>4.1</b> Introduction</a></li>
+<li class="chapter" data-level="4.2" data-path="ch-filtering.html"><a href="ch-filtering.html#sec:typesoffilters"><i class="fa fa-check"></i><b>4.2</b> Types of filters</a></li>
+<li class="chapter" data-level="4.3" data-path="ch-filtering.html"><a href="ch-filtering.html#properties-of-filters"><i class="fa fa-check"></i><b>4.3</b> Properties of filters</a>
+<ul>
+<li class="chapter" data-level="4.3.1" data-path="ch-filtering.html"><a href="ch-filtering.html#cutoff-frequency"><i class="fa fa-check"></i><b>4.3.1</b> Cutoff frequency</a></li>
+<li class="chapter" data-level="4.3.2" data-path="ch-filtering.html"><a href="ch-filtering.html#slope"><i class="fa fa-check"></i><b>4.3.2</b> Slope</a></li>
+<li class="chapter" data-level="4.3.3" data-path="ch-filtering.html"><a href="ch-filtering.html#sec:filterbandwidth"><i class="fa fa-check"></i><b>4.3.3</b> Bandwidth</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="ch-filtering.html"><a href="ch-filtering.html#sec:emphasisfilters"><i class="fa fa-check"></i><b>4.4</b> Emphasis filters</a>
+<ul>
+<li class="chapter" data-level="4.4.1" data-path="ch-filtering.html"><a href="ch-filtering.html#how-to-apply-a-predeemphasis-filter"><i class="fa fa-check"></i><b>4.4.1</b> How to apply a (pre|de)emphasis filter</a></li>
+</ul></li>
+</ul></li>
+<li class="part"><span><b>Part II: Speech</b></span></li>
+<li class="chapter" data-level="5" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html"><i class="fa fa-check"></i><b>5</b> Speech sounds</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:resonance"><i class="fa fa-check"></i><b>5.1</b> Resonance</a></li>
+<li class="chapter" data-level="5.2" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:formants"><i class="fa fa-check"></i><b>5.2</b> Formants</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:onetube"><i class="fa fa-check"></i><b>5.2.1</b> one uniform tube</a></li>
+<li class="chapter" data-level="5.2.2" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:moretubes"><i class="fa fa-check"></i><b>5.2.2</b> multiple tubes</a></li>
+<li class="chapter" data-level="5.2.3" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:measureformants"><i class="fa fa-check"></i><b>5.2.3</b> How to measure formants</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:sourcefilter"><i class="fa fa-check"></i><b>5.3</b> Source-filter theory of speech production</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#sec:vowelproduction"><i class="fa fa-check"></i><b>5.3.1</b> Production of vowels</a></li>
+<li class="chapter" data-level="5.3.2" data-path="ch-speechsounds.html"><a href="ch-speechsounds.html#production-of-consonants"><i class="fa fa-check"></i><b>5.3.2</b> Production of consonants</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html"><i class="fa fa-check"></i><b>6</b> Spectrograms</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#sec:spectrogram-intro"><i class="fa fa-check"></i><b>6.1</b> Introduction</a></li>
+<li class="chapter" data-level="6.2" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#broadband-spectrogram"><i class="fa fa-check"></i><b>6.2</b> Broadband spectrogram</a></li>
+<li class="chapter" data-level="6.3" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#narrowband-spectrogram"><i class="fa fa-check"></i><b>6.3</b> Narrowband spectrogram</a></li>
+<li class="chapter" data-level="6.4" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#sec:howto-spectrogram"><i class="fa fa-check"></i><b>6.4</b> How to make a spectrogram</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#to-spectrogram-directly"><i class="fa fa-check"></i><b>6.4.1</b> to Spectrogram directly</a></li>
+<li class="chapter" data-level="6.4.2" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#sec:spectrogramsoundeditor"><i class="fa fa-check"></i><b>6.4.2</b> from SoundEditor</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#sec:readspectrogram"><i class="fa fa-check"></i><b>6.5</b> How to read a spectrogram</a></li>
+<li class="chapter" data-level="6.6" data-path="ch-spectrograms.html"><a href="ch-spectrograms.html#sec:soundeditor3"><i class="fa fa-check"></i><b>6.6</b> More about using the SoundEditor</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="ch-annotation.html"><a href="ch-annotation.html"><i class="fa fa-check"></i><b>7</b> Annotating speech sounds</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="ch-annotation.html"><a href="ch-annotation.html#sec:coarticulation-intro"><i class="fa fa-check"></i><b>7.1</b> Introduction</a></li>
+<li class="chapter" data-level="7.2" data-path="ch-annotation.html"><a href="ch-annotation.html#sec:textgrids"><i class="fa fa-check"></i><b>7.2</b> TextGrid objects</a></li>
+<li class="chapter" data-level="7.3" data-path="ch-annotation.html"><a href="ch-annotation.html#sec:howtoannotate"><i class="fa fa-check"></i><b>7.3</b> How to annotate speech sounds</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="ch-LPC.html"><a href="ch-LPC.html"><i class="fa fa-check"></i><b>8</b> Linear Predictive Coding</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="ch-LPC.html"><a href="ch-LPC.html#introduction-1"><i class="fa fa-check"></i><b>8.1</b> Introduction</a></li>
+<li class="chapter" data-level="8.2" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:inversefiltering"><i class="fa fa-check"></i><b>8.2</b> Inverse filtering</a></li>
+<li class="chapter" data-level="8.3" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:LPC-details"><i class="fa fa-check"></i><b>8.3</b> Limitations and considerations</a></li>
+<li class="chapter" data-level="8.4" data-path="ch-LPC.html"><a href="ch-LPC.html#how-to-perform-lpc-analysis"><i class="fa fa-check"></i><b>8.4</b> How to perform LPC analysis</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:LPC-analysis"><i class="fa fa-check"></i><b>8.4.1</b> LPC analysis</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="ch-prosody.html"><a href="ch-prosody.html"><i class="fa fa-check"></i><b>9</b> Prosody</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="ch-prosody.html"><a href="ch-prosody.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
+<li class="chapter" data-level="9.2" data-path="ch-prosody.html"><a href="ch-prosody.html#pauses-and-tempo"><i class="fa fa-check"></i><b>9.2</b> Pauses and tempo</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="ch-prosody.html"><a href="ch-prosody.html#pausing"><i class="fa fa-check"></i><b>9.2.1</b> Pausing</a></li>
+<li class="chapter" data-level="9.2.2" data-path="ch-prosody.html"><a href="ch-prosody.html#tempo"><i class="fa fa-check"></i><b>9.2.2</b> Tempo</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="ch-prosody.html"><a href="ch-prosody.html#durations"><i class="fa fa-check"></i><b>9.3</b> Durations</a></li>
+<li class="chapter" data-level="9.4" data-path="ch-prosody.html"><a href="ch-prosody.html#frequency-pitch"><i class="fa fa-check"></i><b>9.4</b> Frequency (pitch)</a></li>
+<li class="chapter" data-level="9.5" data-path="ch-prosody.html"><a href="ch-prosody.html#intensity"><i class="fa fa-check"></i><b>9.5</b> Intensity</a></li>
+<li class="chapter" data-level="9.6" data-path="ch-prosody.html"><a href="ch-prosody.html#stresses-and-accents"><i class="fa fa-check"></i><b>9.6</b> Stresses and accents</a></li>
+<li class="chapter" data-level="9.7" data-path="ch-prosody.html"><a href="ch-prosody.html#rhythm"><i class="fa fa-check"></i><b>9.7</b> Rhythm</a></li>
+<li class="chapter" data-level="9.8" data-path="ch-prosody.html"><a href="ch-prosody.html#voice-quality"><i class="fa fa-check"></i><b>9.8</b> Voice quality</a></li>
+</ul></li>
+<li class="appendix"><span><b>Appendices</b></span></li>
+<li class="chapter" data-level="A" data-path="app-saywhat.html"><a href="app-saywhat.html"><i class="fa fa-check"></i><b>A</b> What to say?</a>
+<ul>
+<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-3"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
+<li class="chapter" data-level="A.2" data-path="app-saywhat.html"><a href="app-saywhat.html#dutch"><i class="fa fa-check"></i><b>A.2</b> Dutch</a>
+<ul>
+<li class="chapter" data-level="A.2.1" data-path="app-saywhat.html"><a href="app-saywhat.html#single-sentences"><i class="fa fa-check"></i><b>A.2.1</b> single sentences</a></li>
+<li class="chapter" data-level="A.2.2" data-path="app-saywhat.html"><a href="app-saywhat.html#plomp-and-mimpen-sentences"><i class="fa fa-check"></i><b>A.2.2</b> Plomp and Mimpen sentences</a></li>
+<li class="chapter" data-level="A.2.3" data-path="app-saywhat.html"><a href="app-saywhat.html#coherent-texts"><i class="fa fa-check"></i><b>A.2.3</b> coherent texts</a></li>
+</ul></li>
+<li class="chapter" data-level="A.3" data-path="app-saywhat.html"><a href="app-saywhat.html#english"><i class="fa fa-check"></i><b>A.3</b> English</a>
+<ul>
+<li class="chapter" data-level="A.3.1" data-path="app-saywhat.html"><a href="app-saywhat.html#harvard-sentences"><i class="fa fa-check"></i><b>A.3.1</b> Harvard sentences</a></li>
+<li class="chapter" data-level="A.3.2" data-path="app-saywhat.html"><a href="app-saywhat.html#coherent-texts-1"><i class="fa fa-check"></i><b>A.3.2</b> coherent texts</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="B" data-path="app-praattools.html"><a href="app-praattools.html"><i class="fa fa-check"></i><b>B</b> Index of <code>Praat</code> tools</a>
+<ul>
+<li class="chapter" data-level="B.1" data-path="app-praattools.html"><a href="app-praattools.html#editors"><i class="fa fa-check"></i><b>B.1</b> Editors</a></li>
+<li class="chapter" data-level="B.2" data-path="app-praattools.html"><a href="app-praattools.html#other-tools"><i class="fa fa-check"></i><b>B.2</b> Other tools</a></li>
+</ul></li>
+<li class="chapter" data-level="C" data-path="app-lexicalsets.html"><a href="app-lexicalsets.html"><i class="fa fa-check"></i><b>C</b> Lexical sets</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Created with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Tutorial on Phonetics and Speech Analysis</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="ch-prosody" class="section level1 hasAnchor" number="9">
+<h1><span class="header-section-number">Chapter 9</span> Prosody<a href="ch-prosody.html#ch-prosody" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><em>Chapter keywords</em>: TODO .</p>
+<div id="introduction-2" class="section level2 hasAnchor" number="9.1">
+<h2><span class="header-section-number">9.1</span> Introduction<a href="ch-prosody.html#introduction-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><em>Prosody</em> is the collective term for the ‘musical’ properties of speech, which are typically established not by the sequence of speech sounds, but over larger units of speech <span class="citation">(<a href="#ref-Nooteboom_1997">Nooteboom 1997</a>)</span>: these are also termed <em>suprasegmental</em> properties, or <em>suprasegmentals</em> as a plural noun <span class="citation">(<a href="#ref-Lehiste_1970">Lehiste 1970</a>)</span>. Among these prosodic properties are:<br />
+- the distribution of <strong>pauses</strong>,<br />
+- speech <strong>tempo</strong> (speed, rate),<br />
+- <strong>durations</strong> of speech sounds (§<a href="ch-annotation.html#sec:howtoannotate">7.3</a>),<br />
+- <strong>tone</strong> and <strong>intonation</strong> of voice pitch (§<a href="ch-soundwaves.html#sec:frequency">1.8.1</a>, §<a href="complex-sounds-and-spectra.html#sec:FTintro">3.1</a>),<br />
+- <strong>intensity</strong> and loudness (§<a href="ch-soundwaves.html#sec:amplitude">1.8.2</a>),<br />
+- <strong>stress</strong> or prominence,<br />
+- <strong>accentuation</strong> or emphasis of important words,<br />
+- <strong>rhythm</strong>,<br />
+- and <strong>voice quality</strong>.</p>
+<p>Broadly speaking, these properties of everyday speech are seldom captured in regular writing, and we need additional symbols such as <em>punctuation</em> <span class="citation">(<a href="#ref-Parkes_1992">Parkes 1992</a>)</span>, <em>emoji</em> and <em>accented letters</em> to capture these phonetic properties in writing. In itself, the existence and widespread use of these additional symbols illustrate the importance of prosody in speech communication.</p>
+<p>Unfortunately, there are no simple 1:1 relations between prosodic and acoustic properties. For example, in some languages such as English and Dutch, one syllable in a polysyllabic word carries more <em>stress</em> than the others: this linguistic (categorical) property is conveyed by multiple phonetic (gradient) properties: a.o. segment duration, loudness, as well as pitch, in varying degrees of importance. Similarly, <em>phrasing</em> is achieved by means of pausing, intonation, and/or tempo changes. And <em>rhythm</em> is established by intricate combination of timing (durations) and prominence patterns. In the other direction, the duration of a vowel depends on many linguistic and phonetic factors, such as its position within its phrase and word and syllable, the stress status of the syllable, the accent status of the word, and more <span class="citation">(<a href="#ref-Klatt_1976">Klatt 1976</a>)</span>.</p>
+<p>In this chapter, we will focus on the measurement and analysis of these prosodic properties of speech. Some of these properties can be manipulated too, as will be discussed in the next chapter.</p>
+</div>
+<div id="pauses-and-tempo" class="section level2 hasAnchor" number="9.2">
+<h2><span class="header-section-number">9.2</span> Pauses and tempo<a href="ch-prosody.html#pauses-and-tempo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="pausing" class="section level3 hasAnchor" number="9.2.1">
+<h3><span class="header-section-number">9.2.1</span> Pausing<a href="ch-prosody.html#pausing" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Typical speech contains <strong>pauses</strong>, which may serve multiple functions: (1) pauses are used to demarcate linguistic units in spoken language, (2) pauses occur naturally whenever speakers inhale fresh air, (3) speakers may pause their own speech if they need extra preparation time for what they wish to say, (4) rhetorical purposes. (For a review, see <span class="citation">Fletcher (<a href="#ref-Fletcher_2010">2010</a>)</span>). In practice, these functions may interfere: for example, a speaker may pause <em>within</em> a linguistic unit (contra 1), perhaps to select the appropriate word (see Fig.<a href="ch-prosody.html#fig:s344f5-pausing">9.2</a> for an example). Or a speaker may produce a filled pause (contra 2) for some rhetorical or communicative purpose.</p>
+<p>Whenever a voiceless plosive (or click) sound is produced, there is a brief silent interval in the speech signal: there is neither voicing at the larynx, nor consonantal sound produced elsewhere in the vocal tract.
+(As an example, see the voiceless plosive [p] in the oscillogram in Fig.<a href="ch-soundwaves.html#fig:speech-oscillogram">1.1</a>.)
+Such silent intervals have only a brief duration, however, which makes them different from more deliberate “real” pauses (that are not due to articulation).
+Phoneticians typically set the threshold at about 0.25 seconds (e.g. <span class="citation">De Jong and Bosker (<a href="#ref-DeJong-Bosker-2013">2013</a>)</span>): brief silent intervals shorter than this threshold are regarded as being due to articulatory reasons (and thus as irrelevant for prosody), whereas longer silent intervals are regarded as true pauses that are prosodically, phonetically, and/or communicatively meaningful.</p>
+<p>Pauses are typically measured in their frequency of occurrence and/or in their duration:</p>
+<ul>
+<li>number of pauses per minute or per second,</li>
+<li>number of pauses per minute or per second <em>of speech</em> time,</li>
+<li>the average (or median) duration of pauses, in seconds or after log-transformation (see §<a href="ch-soundwaves.html#sec:logarithm">1.8.3.1</a>).</li>
+</ul>
+<p>Some pauses are silent, but a speaker may typically produce a so-called “filled pause”, filled with a prolonged mid central schwa-like vowel “eh” /ə/ or “er” /ɚ/ or syllabic consonant “um” /m/ <span class="citation">Clark and Fox Tree (<a href="#ref-Clark_FoxTree_2002">2002</a>)</span>]. The sound being used may convey pragmatic meaning, e.g. about the duration of the upcoming delay <span class="citation">(<a href="#ref-FoxTree_2001">Fox Tree 2001</a>)</span> or about the speaker’s desire to hold the floor. Moreover, the filled pause sound may differ (statistically) between languages, and speakers may adjust their filled pause sound to the target language <span class="citation">(<a href="#ref-deBoer_Quen%C3%A9_Heeren_2022">Boer et al. 2022</a>)</span>.</p>
+<p><code>Praat</code> helps us to discriminate between speech and pauses automatically. This task is often called <em>voice activation detection</em> (VAD). Here we demonstrate the <code>LTSF</code> method of VAD, which looks at the Long Term Spectral Flatness. Typical speech does not have a flat spectrum (e.g. Ch.<a href="ch-LPC.html#ch-LPC">8</a>), so whenever the spectrum is flat (according to some threshold of flatness), it may not be speech.</p>
+<div id="box-LTSF" class="praatbox">
+<ol style="list-style-type: decimal">
+<li><p>Open the speech recording to analyze as a Sound object (see §<a href="ch-soundtobytes.html#sec:praatopen">2.4.4.3</a>).</p></li>
+<li><p>Choose the button <code>Annotate &gt;</code> and then choose <code>To TextGrid (speech activity, LTSF)...</code>
+Leave the numerical parameters at their standard values, and press <code>OK</code>.
+The LTSF speech activity detector will create a TextGrid to store the resulting annotation. See §<a href="ch-annotation.html#sec:textgrids">7.2</a> for help about TextGrids).</p></li>
+<li><p>Select <em>both</em> the Sound and corresponding TextGrid objects; in order to select multiple objects from the list, press <code>Command</code> while selecting objects.</p></li>
+<li><p>Choose the button labeled <code>View &amp; Edit</code>; this will open a TextGridEditor window. For details about the TextGridEditor, see §<a href="ch-annotation.html#sec:howtoannotate">7.3</a> and references given there.
+Check the results of speech activity detection, and re-do the analysis with different (nonstandard) values if necessary.</p></li>
+</ol>
+<p>Figure <a href="ch-prosody.html#fig:s179f1wolf">9.1</a> shows an example of a TextGrid annotating speech activity; it shows an oscillogram of 11.5 seconds of speech (S) and intermediate pauses (P).</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:s179f1wolf"></span>
+<img src="figures/s179f1wolf.png" alt="Speech activity as detected using LTSF method, discriminating between speech (S) and pauses (P)."  />
+<p class="caption">
+Figure 9.1: Speech activity as detected using LTSF method, discriminating between speech (S) and pauses (P).
+</p>
+</div>
+</div>
+<div id="box-s344f5_pausing_2" class="smallprintbox">
+<p>The oscillogram and annotation in Fig.<a href="ch-prosody.html#fig:s179f1wolf">9.1</a> shows part of a spoken sentence, taken from the interview recording named <code>s179f1_1.wav</code> from the LUCEA corpus. The sentence is taken from the “wolf story” part of the interview. For details about the corpus, see <span class="citation">Orr and Quené (<a href="#ref-Orr_Quen%C3%A9_2017">2017</a>)</span>.</p>
+</div>
+<div id="box-Queryintervaltier" class="praatbox">
+<p>From the TextGrid containing the speech activity results, we can now easily retrieve the number and duration of pauses.</p>
+<ol style="list-style-type: decimal">
+<li><p>Select the TextGrid containing the speech activity results. Here we will assume that speech has been labeled as “S” and pauses as “P”, as above.</p></li>
+<li><p>To obtain the total duration:
+<code>Query &gt; Query time domain... &gt; Get total duration</code>.</p></li>
+<li><p>To obtain the number of pauses:
+<code>Query &gt; Query interval tier &gt; Count intervals where...</code>
+Enter the appropriate tier number and the label for pauses. The number of matching intervals is reported in the Info window.</p></li>
+<li><p>To obtain the duration of the pauses:
+<code>Query &gt; Query interval tier &gt; Get total duration of intervals where...</code>
+Enter the appropriate tier number and the label for pauses. The total duration of matching intervals is reported in the Info window.</p></li>
+</ol>
+</div>
+<p>From the resulting output we can easily calculate the pausing measures for this particular recording:</p>
+<ul>
+<li>21 pauses in <span class="math inline">\(57.591\)</span> seconds gives 0.36 pauses per second of total time;</li>
+<li>21 pauses in <span class="math inline">\(49.32\)</span> seconds of speech time gives 0.42 pauses per second of speech time;</li>
+<li>average duration of pauses is <span class="math inline">\(8.271/21 = 0.393\)</span> s;</li>
+<li>average duration of speech intervals (between pauses) is <span class="math inline">\(49.32/20 = 2.466\)</span> s;</li>
+<li>pause time makes up 14% of the total time (<span class="math inline">\(8.271/57.591\)</span>), which is well within the range of 10% to 15% reported in phonetics textbooks <span class="citation">(e.g., <a href="#ref-Raphael_Borden_Harris_2007">Raphael et al. 2007, 76</a>)</span>.</li>
+</ul>
+</div>
+<div id="tempo" class="section level3 hasAnchor" number="9.2.2">
+<h3><span class="header-section-number">9.2.2</span> Tempo<a href="ch-prosody.html#tempo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Figure <a href="ch-prosody.html#fig:s344f5-pausing">9.2</a> shows a sentence from a monologue (with preceding inhalation pause). The speaker pauses for 0.580 seconds in the middle of this sentence, possibly to search for the appropriate words to continue.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:s344f5-pausing"></span>
+<img src="figures/s344f5_formal_fragment.png" alt="Oscillogram and annotation of the sentence *Yeah you can you can really see how.... how diff'rent th'approaches of the students involv'd were.*"  />
+<p class="caption">
+Figure 9.2: Oscillogram and annotation of the sentence <em>Yeah you can you can really see how…. how diff’rent th’approaches of the students involv’d were.</em>
+</p>
+</div>
+<div id="box-s344f5_pausing" class="smallprintbox">
+<p>The oscillogram and annotation in Fig.<a href="ch-prosody.html#fig:s344f5-pausing">9.2</a> shows a spoken sentence, taken from the interview recording named <code>s344f5_1.wav</code> from the LUCEA corpus. The sentence is taken from the formal monologue part of the interview. For details about the corpus, see <span class="citation">Orr and Quené (<a href="#ref-Orr_Quen%C3%A9_2017">2017</a>)</span>. Some vowels are strongly reduced, as indicated in the caption. The first phrase contains 9 realized syllables, and the second phrase 13.</p>
+</div>
+<p>The durations of the pauses and phrases of the target fragment are listed below. In practice, such tables will contain many more rows of data.</p>
+<pre><code>1.132 pause  1   1.132  
+1.659 phrase 1            1.659    8
+0.580 pause  2   0.580
+3.603 phrase 2            3.603   13
+6.974 total      1.712    5.262   21</code></pre>
+<p>From this table, we may calculate that the <strong>speaking rate</strong> or <strong>speech rate</strong> or <strong>tempo</strong> (including pause time) is 21 syllables in 6.974 seconds, or 3.0 syllables per second. The <strong>articulation rate</strong> (excluding pause time) is 21 syllables in 5.262 seconds, or 4.0 syllables per second.</p>
+<p>In order to measure tempo in syllables per second, we need to count the syllables in a speech fragment. This tedious task may be delegated to a <em>script</em>: a set of Praat commands running automatically. Several related scripts are available for measuring tempo: the most recent version is named <code>tempobyinterval</code> <span class="citation">(<a href="#ref-Quen%C3%A9_2022">Quené 2022</a>)</span>, based on <span class="citation">De Jong and Wempe (<a href="#ref-DeJong_Wempe_2009">2009</a>)</span>. The script searches for peaks in the intensity contour.</p>
+<p>Using a web browser, download the script file (e.g.<code>tempobyinterval.praat</code>), and save it in a logical place on your computer.</p>
+<div id="box-tempo-script" class="praatbox">
+<ol style="list-style-type: decimal">
+<li><p>In the top menu of Praat, choose <code>Open script file...</code> and open the script file that you’ve just saved. This will open a Script window with its own menu buttons.</p></li>
+<li><p>In the Objects window, make sure that two<a href="#fn47" class="footnote-ref" id="fnref47"><sup>47</sup></a> related objects, Sound and TextGrid, are selected.
+The TextGrid could be the result of the Praat’s speech activity detection, see <a href="ch-prosody.html#box-LTSF">the LTSF box</a> above.</p></li>
+<li><p>In the top menu bar of the Script window, choose <code>Run</code>.</p></li>
+<li><p>The script will write results in the Info window, see the example output below for the current example (Fig.<a href="ch-prosody.html#fig:s344f5-pausing">9.2</a>).</p></li>
+<li><p>To save the output from the Info window, choose <code>File &gt; Save as...</code>.</p></li>
+</ol>
+</div>
+<pre><code># for entire Sound:
+# sound, textgrid, nsyll (syll), dur (s), tempo (syll/s), ASD (s/syll)
+s344f51_formal_fragment, s344f51_formal_fragment, 18, 6.974, 2.58, 0.387
+# 
+# for intervals on tier 1 (union):
+# sound, textgrid, intervaltier, interval, label, nsyll, dur, tempo (syll/s), ASD (s/syll)
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 1, S, 0, 0.482, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 2, P, 0, 0.660, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 3, S, 7, 1.690, 4.14, 0.241
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 4, P, 0, 0.350, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 5, S, 11, 3.792, 2.90, 0.345</code></pre>
+<p>Two notes on using the script <code>tempobyinterval</code> for tempo measurements:
+(1) The number of syllables reported by these scripts, and hence the tempo calculated, may deviate from your manual count: the script may have missed weak syllables or may have added spurious syllables; hence some manual correction may be required.
+(2) The script named <code>tempobyinterval</code> currently does not know which <code>tier</code> in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then <code>View</code>, see §<a href="ch-annotation.html#sec:textgrids">7.2</a>) and note the tier number of the interval tier you want to use. Then return to the script window, and update line <strong>316</strong> in the script as needed: the command in this line sets the <em>tier number</em> of the target <em>interval tier</em>.</p>
+</div>
+</div>
+<div id="durations" class="section level2 hasAnchor" number="9.3">
+<h2><span class="header-section-number">9.3</span> Durations<a href="ch-prosody.html#durations" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="frequency-pitch" class="section level2 hasAnchor" number="9.4">
+<h2><span class="header-section-number">9.4</span> Frequency (pitch)<a href="ch-prosody.html#frequency-pitch" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="intensity" class="section level2 hasAnchor" number="9.5">
+<h2><span class="header-section-number">9.5</span> Intensity<a href="ch-prosody.html#intensity" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="stresses-and-accents" class="section level2 hasAnchor" number="9.6">
+<h2><span class="header-section-number">9.6</span> Stresses and accents<a href="ch-prosody.html#stresses-and-accents" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="rhythm" class="section level2 hasAnchor" number="9.7">
+<h2><span class="header-section-number">9.7</span> Rhythm<a href="ch-prosody.html#rhythm" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="voice-quality" class="section level2 hasAnchor" number="9.8">
+<h2><span class="header-section-number">9.8</span> Voice quality<a href="ch-prosody.html#voice-quality" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+
+</div>
+</div>
+
+
+
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Clark_FoxTree_2002" class="csl-entry">
+Clark, Herbert H., and Jean E. Fox Tree. 2002. <span>“Using Uh and Um in Spontaneous Speaking.”</span> <em>Cognition</em> 84 (1): 73–111. <a href="https://doi.org/10.1016/S0010-0277(02)00017-3">https://doi.org/10.1016/S0010-0277(02)00017-3</a>.
+</div>
+<div id="ref-DeJong_Wempe_2009" class="csl-entry">
+De Jong, N. H., and T. Wempe. 2009. <span>“Praat Script to Detect Syllable Nuclei and Measure Speech Rate Automatically.”</span> <em>Behavior Research Methods</em> 41 (2): 385–90.
+</div>
+<div id="ref-DeJong-Bosker-2013" class="csl-entry">
+De Jong, Nivja H., and Hans Rutger Bosker. 2013. <span>“Choosing a Threshold for Silent Pauses to Measure Second Language Fluency.”</span> In <em>Proceedings of the 6th Workshop on Disfluency in Spontaneous Speech, DiSS</em>, edited by R. Eklund. <a href="https://www.isca-archive.org/diss_2013/jong13_diss.pdf">https://www.isca-archive.org/diss_2013/jong13_diss.pdf</a>.
+</div>
+<div id="ref-Fletcher_2010" class="csl-entry">
+Fletcher, Janet. 2010. <span>“The Prosody of Speech: Timing and Rhythm.”</span> In <em>The Handbook of Phonetic Sciences</em>, 2nd ed., edited by W. J. Hardcastle, J. Laver, and Fiona E. Gibbon. Wiley-Blackwell.
+</div>
+<div id="ref-FoxTree_2001" class="csl-entry">
+Fox Tree, Jean E. 2001. <span>“Listeners’ Uses of Um and Uh in Speech Comprehension.”</span> <em>Memory I&amp; Cognition</em> 29: 320–26.
+</div>
+<div id="ref-Klatt_1976" class="csl-entry">
+Klatt, D. H. 1976. <span>“Linguistic Uses of Segmental Durations in English: Acoustic and Perceptual Evidence.”</span> <em>Journal of the Acoustical Society of America</em> 59 (5): 1208–21.
+</div>
+<div id="ref-Lehiste_1970" class="csl-entry">
+Lehiste, Ilse. 1970. <em>Suprasegmentals</em>. MIT Press.
+</div>
+<div id="ref-Nooteboom_1997" class="csl-entry">
+Nooteboom, S. 1997. <span>“The Prosody of Speech: Melody and Rhythm.”</span> In <em>The Handbook of Phonetic Sciences</em>, 1st ed., edited by W. J. Hardcastle and J. Laver. Blackwell.
+</div>
+<div id="ref-Parkes_1992" class="csl-entry">
+Parkes, Malcolm Beckwith. 1992. <em>Pause and Effect: An Introduction to the History of Punctuation in the West</em>. Scolar Press. <a href="https://doi.org/10.4324/9781315247243">https://doi.org/10.4324/9781315247243</a>.
+</div>
+<div id="ref-Raphael_Borden_Harris_2007" class="csl-entry">
+Raphael, Lawrence J., Gloria J. Borden, and Katherine S. Harris. 2007. <em>Speech Science Primer: Physiology, Acoustics, and Perception of Speech</em>. 5th ed. Lippincott Williams I&amp; Wilkins.
+</div>
+</div>
+<div class="footnotes">
+<hr />
+<ol start="47">
+<li id="fn47"><p>Some versions of the script require only a Sound object to be selected.<a href="ch-prosody.html#fnref47" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="ch-LPC.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="app-saywhat.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/ch09prosody.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["TPhSA-EN.pdf", "TPhSA-EN.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

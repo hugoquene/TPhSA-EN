@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 8 Linear Predictive Coding | Tutorial on Phonetics and Speech Analysis</title>
   <meta name="description" content="Chapter 8 Linear Predictive Coding | Tutorial on Phonetics and Speech Analysis." />
-  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 8 Linear Predictive Coding | Tutorial on Phonetics and Speech Analysis" />
   <meta property="og:type" content="book" />
@@ -29,7 +29,7 @@
   
   
 <link rel="prev" href="ch-annotation.html"/>
-<link rel="next" href="app-saywhat.html"/>
+<link rel="next" href="ch-prosody.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -254,10 +254,25 @@ div.csl-indent {
 <li class="chapter" data-level="8.4.1" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:LPC-analysis"><i class="fa fa-check"></i><b>8.4.1</b> LPC analysis</a></li>
 </ul></li>
 </ul></li>
+<li class="chapter" data-level="9" data-path="ch-prosody.html"><a href="ch-prosody.html"><i class="fa fa-check"></i><b>9</b> Prosody</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="ch-prosody.html"><a href="ch-prosody.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
+<li class="chapter" data-level="9.2" data-path="ch-prosody.html"><a href="ch-prosody.html#pauses-and-tempo"><i class="fa fa-check"></i><b>9.2</b> Pauses and tempo</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="ch-prosody.html"><a href="ch-prosody.html#pausing"><i class="fa fa-check"></i><b>9.2.1</b> Pausing</a></li>
+<li class="chapter" data-level="9.2.2" data-path="ch-prosody.html"><a href="ch-prosody.html#tempo"><i class="fa fa-check"></i><b>9.2.2</b> Tempo</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="ch-prosody.html"><a href="ch-prosody.html#durations"><i class="fa fa-check"></i><b>9.3</b> Durations</a></li>
+<li class="chapter" data-level="9.4" data-path="ch-prosody.html"><a href="ch-prosody.html#frequency-pitch"><i class="fa fa-check"></i><b>9.4</b> Frequency (pitch)</a></li>
+<li class="chapter" data-level="9.5" data-path="ch-prosody.html"><a href="ch-prosody.html#intensity"><i class="fa fa-check"></i><b>9.5</b> Intensity</a></li>
+<li class="chapter" data-level="9.6" data-path="ch-prosody.html"><a href="ch-prosody.html#stresses-and-accents"><i class="fa fa-check"></i><b>9.6</b> Stresses and accents</a></li>
+<li class="chapter" data-level="9.7" data-path="ch-prosody.html"><a href="ch-prosody.html#rhythm"><i class="fa fa-check"></i><b>9.7</b> Rhythm</a></li>
+<li class="chapter" data-level="9.8" data-path="ch-prosody.html"><a href="ch-prosody.html#voice-quality"><i class="fa fa-check"></i><b>9.8</b> Voice quality</a></li>
+</ul></li>
 <li class="appendix"><span><b>Appendices</b></span></li>
 <li class="chapter" data-level="A" data-path="app-saywhat.html"><a href="app-saywhat.html"><i class="fa fa-check"></i><b>A</b> What to say?</a>
 <ul>
-<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-2"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
+<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-3"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
 <li class="chapter" data-level="A.2" data-path="app-saywhat.html"><a href="app-saywhat.html#dutch"><i class="fa fa-check"></i><b>A.2</b> Dutch</a>
 <ul>
 <li class="chapter" data-level="A.2.1" data-path="app-saywhat.html"><a href="app-saywhat.html#single-sentences"><i class="fa fa-check"></i><b>A.2.1</b> single sentences</a></li>
@@ -316,7 +331,7 @@ fundamental, harmonics, formant, formant frequency, formant bandwidth, glottal s
 <h2><span class="header-section-number">8.2</span> Inverse filtering<a href="ch-LPC.html#sec:inversefiltering" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>LPC works in the time domain (typically over a brief windowed portion of the input signal), but it is easier to explain in the frequency domain. <span class="citation">Story (<a href="#ref-Story_2026">2026</a>)</span> offers more detailed explanation and background.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:a8000lpc"></span>
-<img src="figures/aa_8000_lpc.png" alt="Spectrum of an [a] vowel, overlaid with (green) the assumed spectral slope of the glottal source, (red) the inverse LPC filter, and (blue) the resulting LPC spectral envelope" width="1800" />
+<img src="figures/aa_8000_lpc.png" alt="Spectrum of an [a] vowel, overlaid with (green) the assumed spectral slope of the glottal source, (red) the inverse LPC filter, and (blue) the resulting LPC spectral envelope"  />
 <p class="caption">
 Figure 8.1: Spectrum of an [a] vowel, overlaid with (green) the assumed spectral slope of the glottal source, (red) the inverse LPC filter, and (blue) the resulting LPC spectral envelope
 </p>
@@ -414,9 +429,6 @@ In practice, the residual often does contain relevant phonetic information.</p>
 </div>
 
 </div>
-
-
-
 <h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-Atal_Hanauer_1971" class="csl-entry">
@@ -455,7 +467,7 @@ Titze, Ingo R. 2008. <span>“Nonlinear Source–Filter Coupling in Phonation: T
         </div>
       </div>
 <a href="ch-annotation.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="app-saywhat.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="ch-prosody.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

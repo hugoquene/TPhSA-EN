@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 7 Annotating speech sounds | Tutorial on Phonetics and Speech Analysis</title>
   <meta name="description" content="Chapter 7 Annotating speech sounds | Tutorial on Phonetics and Speech Analysis." />
-  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 7 Annotating speech sounds | Tutorial on Phonetics and Speech Analysis" />
   <meta property="og:type" content="book" />
@@ -254,10 +254,25 @@ div.csl-indent {
 <li class="chapter" data-level="8.4.1" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:LPC-analysis"><i class="fa fa-check"></i><b>8.4.1</b> LPC analysis</a></li>
 </ul></li>
 </ul></li>
+<li class="chapter" data-level="9" data-path="ch-prosody.html"><a href="ch-prosody.html"><i class="fa fa-check"></i><b>9</b> Prosody</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="ch-prosody.html"><a href="ch-prosody.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
+<li class="chapter" data-level="9.2" data-path="ch-prosody.html"><a href="ch-prosody.html#pauses-and-tempo"><i class="fa fa-check"></i><b>9.2</b> Pauses and tempo</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="ch-prosody.html"><a href="ch-prosody.html#pausing"><i class="fa fa-check"></i><b>9.2.1</b> Pausing</a></li>
+<li class="chapter" data-level="9.2.2" data-path="ch-prosody.html"><a href="ch-prosody.html#tempo"><i class="fa fa-check"></i><b>9.2.2</b> Tempo</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="ch-prosody.html"><a href="ch-prosody.html#durations"><i class="fa fa-check"></i><b>9.3</b> Durations</a></li>
+<li class="chapter" data-level="9.4" data-path="ch-prosody.html"><a href="ch-prosody.html#frequency-pitch"><i class="fa fa-check"></i><b>9.4</b> Frequency (pitch)</a></li>
+<li class="chapter" data-level="9.5" data-path="ch-prosody.html"><a href="ch-prosody.html#intensity"><i class="fa fa-check"></i><b>9.5</b> Intensity</a></li>
+<li class="chapter" data-level="9.6" data-path="ch-prosody.html"><a href="ch-prosody.html#stresses-and-accents"><i class="fa fa-check"></i><b>9.6</b> Stresses and accents</a></li>
+<li class="chapter" data-level="9.7" data-path="ch-prosody.html"><a href="ch-prosody.html#rhythm"><i class="fa fa-check"></i><b>9.7</b> Rhythm</a></li>
+<li class="chapter" data-level="9.8" data-path="ch-prosody.html"><a href="ch-prosody.html#voice-quality"><i class="fa fa-check"></i><b>9.8</b> Voice quality</a></li>
+</ul></li>
 <li class="appendix"><span><b>Appendices</b></span></li>
 <li class="chapter" data-level="A" data-path="app-saywhat.html"><a href="app-saywhat.html"><i class="fa fa-check"></i><b>A</b> What to say?</a>
 <ul>
-<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-2"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
+<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-3"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
 <li class="chapter" data-level="A.2" data-path="app-saywhat.html"><a href="app-saywhat.html#dutch"><i class="fa fa-check"></i><b>A.2</b> Dutch</a>
 <ul>
 <li class="chapter" data-level="A.2.1" data-path="app-saywhat.html"><a href="app-saywhat.html#single-sentences"><i class="fa fa-check"></i><b>A.2.1</b> single sentences</a></li>
@@ -307,7 +322,7 @@ div.csl-indent {
 <p>In spoken language, speakers realize abstract linguistic sound units in the form of articulatory gestures and movements and positions. The articulatory movements from one sound to the next require complex motor coordination in space and in time. In turn, this strongly affects the speech stream: the resulting speech sounds are not clearly related to the intended or the canonical linguistic sound units. Instead, the articulatory commands and their acoustic effects are smeared out over time, affecting neigboring speech sounds: this is called <strong>coarticulation</strong>, and you can read more about this in your phonetics textbook. As a result, speech is not analogous to but very different from typed or printed text; speech is rather analogous to and more similar to cursive <em>handwriting</em>.</p>
 <p>The complex relation between linguistic and spoken units is illustrated in Figure <a href="ch-annotation.html#fig:window-soundeditor-second">7.1</a> which is a copy of Figure <a href="ch-soundtobytes.html#fig:window-soundeditor">2.1</a>.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:window-soundeditor-second"></span>
-<img src="figures/asmallwindowtogetthis_SoundEditor2050124.png" alt="SoundEditor window, showing oscillogram and spectrogram of the fragment *...a small window to get this...*, with the word *window* highlighted." width="1127" />
+<img src="figures/asmallwindowtogetthis_SoundEditor2050124.png" alt="SoundEditor window, showing oscillogram and spectrogram of the fragment *...a small window to get this...*, with the word *window* highlighted."  />
 <p class="caption">
 Figure 7.1: SoundEditor window, showing oscillogram and spectrogram of the fragment <em>…a small window to get this…</em>, with the word <em>window</em> highlighted.
 </p>
@@ -364,7 +379,7 @@ Appendix <a href="app-praattools.html#app-praattools">B</a>.</p></li>
 <p>Figure <a href="ch-annotation.html#fig:window-textgrideditor">7.2</a> shows an example of a TextGridEditor, displaying the fragment <em>a small window to get this right</em> spoken by a male speaker of American English; the single word <em>window</em> is highlighted.
 In this example, the TextGridEditor shows the two tiers of annotation in this particular TextGrid: the <code>word</code> (interval) tier for orthographic transcription, and the <code>phone</code> (interval) tier for broad phonetic transcription. And in this illustration, <code>Praat</code> focuses on the <code>word</code> tier, as indicated by the yellow highlight; you can change the focus by clicking in a tier.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:window-textgrideditor"></span>
-<img src="figures/asmallwindowtogetthisright_TextGridEditor20250130.png" alt="TextGridEditor window, showing oscillogram, spectrogram, and `word` and `phone` annotation tiers of the fragment *...a small window to get this right*; the word *window* is highlighted." width="1512" />
+<img src="figures/asmallwindowtogetthisright_TextGridEditor20250130.png" alt="TextGridEditor window, showing oscillogram, spectrogram, and `word` and `phone` annotation tiers of the fragment *...a small window to get this right*; the word *window* is highlighted."  />
 <p class="caption">
 Figure 7.2: TextGridEditor window, showing oscillogram, spectrogram, and <code>word</code> and <code>phone</code> annotation tiers of the fragment <em>…a small window to get this right</em>; the word <em>window</em> is highlighted.
 </p>

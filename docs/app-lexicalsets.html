@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>C Lexical sets | Tutorial on Phonetics and Speech Analysis</title>
   <meta name="description" content="C Lexical sets | Tutorial on Phonetics and Speech Analysis." />
-  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="C Lexical sets | Tutorial on Phonetics and Speech Analysis" />
   <meta property="og:type" content="book" />
@@ -254,10 +254,25 @@ div.csl-indent {
 <li class="chapter" data-level="8.4.1" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:LPC-analysis"><i class="fa fa-check"></i><b>8.4.1</b> LPC analysis</a></li>
 </ul></li>
 </ul></li>
+<li class="chapter" data-level="9" data-path="ch-prosody.html"><a href="ch-prosody.html"><i class="fa fa-check"></i><b>9</b> Prosody</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="ch-prosody.html"><a href="ch-prosody.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
+<li class="chapter" data-level="9.2" data-path="ch-prosody.html"><a href="ch-prosody.html#pauses-and-tempo"><i class="fa fa-check"></i><b>9.2</b> Pauses and tempo</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="ch-prosody.html"><a href="ch-prosody.html#pausing"><i class="fa fa-check"></i><b>9.2.1</b> Pausing</a></li>
+<li class="chapter" data-level="9.2.2" data-path="ch-prosody.html"><a href="ch-prosody.html#tempo"><i class="fa fa-check"></i><b>9.2.2</b> Tempo</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="ch-prosody.html"><a href="ch-prosody.html#durations"><i class="fa fa-check"></i><b>9.3</b> Durations</a></li>
+<li class="chapter" data-level="9.4" data-path="ch-prosody.html"><a href="ch-prosody.html#frequency-pitch"><i class="fa fa-check"></i><b>9.4</b> Frequency (pitch)</a></li>
+<li class="chapter" data-level="9.5" data-path="ch-prosody.html"><a href="ch-prosody.html#intensity"><i class="fa fa-check"></i><b>9.5</b> Intensity</a></li>
+<li class="chapter" data-level="9.6" data-path="ch-prosody.html"><a href="ch-prosody.html#stresses-and-accents"><i class="fa fa-check"></i><b>9.6</b> Stresses and accents</a></li>
+<li class="chapter" data-level="9.7" data-path="ch-prosody.html"><a href="ch-prosody.html#rhythm"><i class="fa fa-check"></i><b>9.7</b> Rhythm</a></li>
+<li class="chapter" data-level="9.8" data-path="ch-prosody.html"><a href="ch-prosody.html#voice-quality"><i class="fa fa-check"></i><b>9.8</b> Voice quality</a></li>
+</ul></li>
 <li class="appendix"><span><b>Appendices</b></span></li>
 <li class="chapter" data-level="A" data-path="app-saywhat.html"><a href="app-saywhat.html"><i class="fa fa-check"></i><b>A</b> What to say?</a>
 <ul>
-<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-2"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
+<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-3"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
 <li class="chapter" data-level="A.2" data-path="app-saywhat.html"><a href="app-saywhat.html#dutch"><i class="fa fa-check"></i><b>A.2</b> Dutch</a>
 <ul>
 <li class="chapter" data-level="A.2.1" data-path="app-saywhat.html"><a href="app-saywhat.html#single-sentences"><i class="fa fa-check"></i><b>A.2.1</b> single sentences</a></li>
@@ -297,13 +312,13 @@ div.csl-indent {
           <div class="page-inner">
 
             <section class="normal" id="section-">
-<div id="app-lexicalsets" class="section level1 hasAnchor" number="11">
+<div id="app-lexicalsets" class="section level1 hasAnchor" number="12">
 <h1><span class="header-section-number">C</span> Lexical sets<a href="app-lexicalsets.html#app-lexicalsets" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>Lexical sets are sets of words that share the same vowel, in a particular variety or accent of English.
 The concept was developed by John Wells (<span class="citation">Wells (<a href="#ref-Wells_1982">1982</a>)</span>).
 Each set is named after a representative keyword from that set.</p>
 <p>For example, one lexical sets contains the words <em>fleece, creep, speak, leave, feel, key, people</em>.
-All words in this lexical set are spoken with the vowel /iː/ in the RP variety of British English, and with /i/ in the GA variety of American English. This lexical set is termed the FLEECE set, and the vowel is often called ‘the FLEECE vowel’<a href="#fn47" class="footnote-ref" id="fnref47"><sup>47</sup></a>.</p>
+All words in this lexical set are spoken with the vowel /iː/ in the RP variety of British English, and with /i/ in the GA variety of American English. This lexical set is termed the FLEECE set, and the vowel is often called ‘the FLEECE vowel’<a href="#fn48" class="footnote-ref" id="fnref48"><sup>48</sup></a>.</p>
 <p>The lexical sets allow easier discussion of accents and varieties of English. Within a single variety of Englishs, the lexical sets also allow easier reference to particular vowels in that variety, without using the International Phonetic Alphabet. In order to describe ‘the vowel in the word <em>dance</em> in General American English’ we can easily say ‘the BATH vowel’. This also expresses the generalization that this vowel is typically realized as /æ/ in General American English and as /ɑː/ in RP British English.</p>
 <p>The full lexical sets are available in <span class="citation">Wells (<a href="#ref-Wells_1982">1982</a>)</span> and at
 <a href="https://en.wikipedia.org/wiki/Lexical_set" class="uri">https://en.wikipedia.org/wiki/Lexical_set</a>.</p>
@@ -317,8 +332,8 @@ Wells, John. 1982. <em>Accents of English</em>. 1: An Introduction. Cambridge Un
 </div>
 <div class="footnotes">
 <hr />
-<ol start="47">
-<li id="fn47"><p>The lexical set keyword is typically printed in small capitals, which however are not available in the present environment.<a href="app-lexicalsets.html#fnref47" class="footnote-back">↩︎</a></p></li>
+<ol start="48">
+<li id="fn48"><p>The lexical set keyword is typically printed in small capitals, which however are not available in the present environment.<a href="app-lexicalsets.html#fnref48" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

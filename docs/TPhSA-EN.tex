@@ -78,6 +78,10 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={Tutorial on Phonetics and Speech Analysis},
   hidelinks,
@@ -85,7 +89,7 @@
 
 \title{Tutorial on Phonetics and Speech Analysis}
 \author{true}
-\date{Document compiled 05 Jul 2026 22:57}
+\date{Document compiled 27 Nov 2026 15:57}
 
 \begin{document}
 \maketitle
@@ -288,7 +292,7 @@ Thus an oscillogram records the back-and-forth movements of the particles of the
 
 \begin{figure}
 
-{\centering \includegraphics[width=22.92in]{figures/speech_word_oscillogram} 
+{\centering \includegraphics{figures/speech_word_oscillogram} 
 
 }
 
@@ -856,7 +860,7 @@ Reliably segmenting or delimiting fragments of a speech utterance requires the b
 
 \begin{figure}
 
-{\centering \includegraphics[width=31.31in]{figures/asmallwindowtogetthis_SoundEditor2050124} 
+{\centering \includegraphics{figures/asmallwindowtogetthis_SoundEditor2050124} 
 
 }
 
@@ -969,7 +973,7 @@ Figure \ref{fig:complex100n200n400} shows an oscillogram on the left (of the sam
 
 \begin{figure}
 
-{\centering \includegraphics[width=50in]{figures/complex100n200n400} 
+{\centering \includegraphics{figures/complex100n200n400} 
 
 }
 
@@ -1027,7 +1031,7 @@ This can be done by means of two features in \texttt{Praat} which we will explor
 
 \begin{figure}
 
-{\centering \includegraphics[width=20.61in]{figures/Spectrum_speech_word_0_210} 
+{\centering \includegraphics{figures/Spectrum_speech_word_0_210} 
 
 }
 
@@ -1054,7 +1058,7 @@ In so-called \emph{brown noise}, the spectral envelope decreases by \(-6\) dB pe
 
 \begin{figure}
 
-{\centering \includegraphics[width=50in]{figures/whitebrownnoises} 
+{\centering \includegraphics{figures/whitebrownnoises} 
 
 }
 
@@ -1077,7 +1081,7 @@ The concept of the \emph{envelope} of a sound property stems from electronic mus
 
 \begin{figure}
 
-{\centering \includegraphics[width=17.78in]{figures/ADSR_parameter} 
+{\centering \includegraphics{figures/ADSR_parameter} 
 
 }
 
@@ -1235,7 +1239,7 @@ As a first approximation, let us consider a simple straight tube, uniform in dia
 
 \begin{figure}
 
-{\centering \includegraphics[width=45.83in]{figures/onetube} 
+{\centering \includegraphics{figures/onetube} 
 
 }
 
@@ -1269,7 +1273,7 @@ Figure \ref{fig:uniform-vt-transfer} shows the transfer function and formants of
 
 \begin{figure}
 
-{\centering \includegraphics[width=8.15in]{figures/formants_stevens01_b} 
+{\centering \includegraphics{figures/formants_stevens01_b} 
 
 }
 
@@ -1293,18 +1297,18 @@ First we look at the two-tube configuration in Figure \ref{fig:twotube} \citep[a
 
 \begin{figure}
 
-{\centering \includegraphics[width=45.83in]{figures/twotube} 
+{\centering \includegraphics{figures/twotube} 
 
 }
 
-\caption{Two-tube configuration, with two coupled resonators. After Stevens (1998), Figure 3.13.}\label{fig:twotube}
+\caption{Two-tube configuration, with two coupled resonators. After Stevens (1998), Figure 3.13, and Johnson (2012), Figure 6.1.}\label{fig:twotube}
 \end{figure}
 
 Even more complex is the configuration in Figure \ref{fig:threetube} \citep[after][Fig.3.15, p.144]{Stevens_1998}; it is similar to the human vocal tract producing a high vowel /i/. Due to the high and front position of the tongue, the vocal tract is divided (articulated) into a back and a front cavity, with a relatively narrow constriction separating the back and front cavities. The overall length \(L\) of the vocal tract remains constant. Each of the three tube sections has its own natural frequencies, which also affect one another, the interaction depending on the lengths and areas of the tube sections. For the configuration shown in Fig.\ref{fig:threetube}, the natural frequencies come out as approximately \(F_1=300\) Hz (mainly due to constriction), \(F_2=1900\) Hz (back cavity), and \(F_3=2200\) Hz (front cavity) \citep[p.137]{Johnson_2012} for a male vocal tract.
 
 \begin{figure}
 
-{\centering \includegraphics[width=45.83in]{figures/threetube} 
+{\centering \includegraphics{figures/threetube} 
 
 }
 
@@ -1315,7 +1319,7 @@ In the spectrum of the recorded /i/ vowel produced by a \emph{female} speaker, i
 
 \begin{figure}
 
-{\centering \includegraphics[width=41.67in]{figures/speech_word_0_210_spectrum} 
+{\centering \includegraphics{figures/speech_word_0_210_spectrum} 
 
 }
 
@@ -1384,7 +1388,7 @@ These source sounds are then modified by the acoustic \textbf{filter}, formed by
 
 \begin{figure}
 
-{\centering \includegraphics[width=14.22in]{figures/source-filter-theory34-l} 
+{\centering \includegraphics{figures/source-filter-theory34-l} 
 
 }
 
@@ -1421,7 +1425,7 @@ The example spectrogram in Figure \ref{fig:merel-spectrogram} visualizes a black
 
 \begin{figure}
 
-{\centering \includegraphics[width=45.83in]{figures/merel-spectrogram} 
+{\centering \includegraphics{figures/merel-spectrogram} 
 
 }
 
@@ -1438,7 +1442,7 @@ In a broad-band spectrogram, as in Fig.\ref{fig:speech-word-spectrogram-broad}, 
 
 \begin{figure}
 
-{\centering \includegraphics[width=50in]{figures/speech_word_spectrogram_5ms} 
+{\centering \includegraphics{figures/speech_word_spectrogram_5ms} 
 
 }
 
@@ -1453,7 +1457,7 @@ In a narrow-band spectrogram, as in Fig.\ref{fig:speech-word-spectrogram-narrow}
 
 \begin{figure}
 
-{\centering \includegraphics[width=50in]{figures/speech_word_spectrogram_30ms} 
+{\centering \includegraphics{figures/speech_word_spectrogram_30ms} 
 
 }
 
@@ -1547,7 +1551,7 @@ In order to read a spectrogram, we need to remember that:
 
 \textbf{Vowels} may be distinguished through their formant values, especially through F1, F2 and F3; consult a vowel diagram in your textbook.
 
-\textbf{Dipthongs} (such as the vowels in the Dutch words \emph{bij}, \emph{bui}, \emph{bouw}, and in the English words \emph{mouth}, \emph{choice}, \emph{price}, \emph{face}) are composed of two different vowel sounds, with a gradual movement of the formants from their initial to final frequency values (for an example, see Fig.\ref{fig:window-soundeditor-3} below).
+\textbf{Dipthongs} (such as the vowels in the Dutch words \emph{bij}, \emph{bui}, \emph{bouw}, and in the English words \emph{mouth}, \emph{choice}, \emph{price}, \emph{face}, cf.~\ref{app-lexicalsets} are composed of two different vowel sounds, with a gradual movement of the formants from their initial to final frequency values (for an example, see Fig.\ref{fig:window-soundeditor-3} below).
 
 For \textbf{voiced consonants} in a CV context, formant frequencies change relatively rapidly. The \emph{F2} value in the vowel from which the formant travels in this formant transition is often called the `F2 locus', and this locus is correlated with the place of articulation of the consonant. The F2 transition is also due to the fact that acoustic resonators (tube sections) are uncoupled at the moment of closure or frication, but become coupled as the mouth opens.
 For labial consonants the F2 locus is around 700 Hz, for alveolar consonants it is around 1800 Hz, and for velar consonants it is around 2700 Hz.\\
@@ -1582,7 +1586,7 @@ Here we provide some additional instructions not yet covered in the sections abo
 
 \begin{figure}
 
-{\centering \includegraphics[width=28.31in]{figures/s321f1-1_informal_fragment_SoundEditor20250203} 
+{\centering \includegraphics{figures/s321f1-1_informal_fragment_SoundEditor20250203} 
 
 }
 
@@ -1621,7 +1625,7 @@ The complex relation between linguistic and spoken units is illustrated in Figur
 
 \begin{figure}
 
-{\centering \includegraphics[width=31.31in]{figures/asmallwindowtogetthis_SoundEditor2050124} 
+{\centering \includegraphics{figures/asmallwindowtogetthis_SoundEditor2050124} 
 
 }
 
@@ -1709,7 +1713,7 @@ In this example, the TextGridEditor shows the two tiers of annotation in this pa
 
 \begin{figure}
 
-{\centering \includegraphics[width=42in]{figures/asmallwindowtogetthisright_TextGridEditor20250130} 
+{\centering \includegraphics{figures/asmallwindowtogetthisright_TextGridEditor20250130} 
 
 }
 
@@ -1791,7 +1795,7 @@ LPC works in the time domain (typically over a brief windowed portion of the inp
 
 \begin{figure}
 
-{\centering \includegraphics[width=50in]{figures/aa_8000_lpc} 
+{\centering \includegraphics{figures/aa_8000_lpc} 
 
 }
 
@@ -1920,12 +1924,206 @@ In practice, the residual often does contain relevant phonetic information.
 
 You may also inverse-filter the entire input Sound with the LPC spectrum at a particular time (frame). This may be helpful to assess possible ``formant confusion'' as described above (§\ref{sec:LPC-details} above).
 
+\chapter{Prosody}\label{ch-prosody}
+
+\emph{Chapter keywords}: TODO .
+
+\section{Introduction}\label{introduction-2}
+
+\emph{Prosody} is the collective term for the `musical' properties of speech, which are typically established not by the sequence of speech sounds, but over larger units of speech \citep{Nooteboom_1997}: these are also termed \emph{suprasegmental} properties, or \emph{suprasegmentals} as a plural noun \citep{Lehiste_1970}. Among these prosodic properties are:\\
+- the distribution of \textbf{pauses},\\
+- speech \textbf{tempo} (speed, rate),\\
+- \textbf{durations} of speech sounds (§\ref{sec:howtoannotate}),\\
+- \textbf{tone} and \textbf{intonation} of voice pitch (§\ref{sec:frequency}, §\ref{sec:FTintro}),\\
+- \textbf{intensity} and loudness (§\ref{sec:amplitude}),\\
+- \textbf{stress} or prominence,\\
+- \textbf{accentuation} or emphasis of important words,\\
+- \textbf{rhythm},\\
+- and \textbf{voice quality}.
+
+Broadly speaking, these properties of everyday speech are seldom captured in regular writing, and we need additional symbols such as \emph{punctuation} \citep{Parkes_1992}, \emph{emoji} and \emph{accented letters} to capture these phonetic properties in writing. In itself, the existence and widespread use of these additional symbols illustrate the importance of prosody in speech communication.
+
+Unfortunately, there are no simple 1:1 relations between prosodic and acoustic properties. For example, in some languages such as English and Dutch, one syllable in a polysyllabic word carries more \emph{stress} than the others: this linguistic (categorical) property is conveyed by multiple phonetic (gradient) properties: a.o. segment duration, loudness, as well as pitch, in varying degrees of importance. Similarly, \emph{phrasing} is achieved by means of pausing, intonation, and/or tempo changes. And \emph{rhythm} is established by intricate combination of timing (durations) and prominence patterns. In the other direction, the duration of a vowel depends on many linguistic and phonetic factors, such as its position within its phrase and word and syllable, the stress status of the syllable, the accent status of the word, and more \citep{Klatt_1976}.
+
+In this chapter, we will focus on the measurement and analysis of these prosodic properties of speech. Some of these properties can be manipulated too, as will be discussed in the next chapter.
+
+\section{Pauses and tempo}\label{pauses-and-tempo}
+
+\subsection{Pausing}\label{pausing}
+
+Typical speech contains \textbf{pauses}, which may serve multiple functions: (1) pauses are used to demarcate linguistic units in spoken language, (2) pauses occur naturally whenever speakers inhale fresh air, (3) speakers may pause their own speech if they need extra preparation time for what they wish to say, (4) rhetorical purposes. (For a review, see \citet{Fletcher_2010}). In practice, these functions may interfere: for example, a speaker may pause \emph{within} a linguistic unit (contra 1), perhaps to select the appropriate word (see Fig.\ref{fig:s344f5-pausing} for an example). Or a speaker may produce a filled pause (contra 2) for some rhetorical or communicative purpose.
+
+Whenever a voiceless plosive (or click) sound is produced, there is a brief silent interval in the speech signal: there is neither voicing at the larynx, nor consonantal sound produced elsewhere in the vocal tract.
+(As an example, see the voiceless plosive {[}p{]} in the oscillogram in Fig.\ref{fig:speech-oscillogram}.)
+Such silent intervals have only a brief duration, however, which makes them different from more deliberate ``real'' pauses (that are not due to articulation).
+Phoneticians typically set the threshold at about 0.25 seconds (e.g. \citet{DeJong-Bosker-2013}): brief silent intervals shorter than this threshold are regarded as being due to articulatory reasons (and thus as irrelevant for prosody), whereas longer silent intervals are regarded as true pauses that are prosodically, phonetically, and/or communicatively meaningful.
+
+Pauses are typically measured in their frequency of occurrence and/or in their duration:
+
+\begin{itemize}
+\tightlist
+\item
+  number of pauses per minute or per second,
+\item
+  number of pauses per minute or per second \emph{of speech} time,
+\item
+  the average (or median) duration of pauses, in seconds or after log-transformation (see §\ref{sec:logarithm}).
+\end{itemize}
+
+Some pauses are silent, but a speaker may typically produce a so-called ``filled pause'', filled with a prolonged mid central schwa-like vowel ``eh'' /ə/ or ``er'' /ɚ/ or syllabic consonant ``um'' /m/ \citet{Clark_FoxTree_2002}{]}. The sound being used may convey pragmatic meaning, e.g.~about the duration of the upcoming delay \citep{FoxTree_2001} or about the speaker's desire to hold the floor. Moreover, the filled pause sound may differ (statistically) between languages, and speakers may adjust their filled pause sound to the target language \citep{deBoer_Quené_Heeren_2022}.
+
+\texttt{Praat} helps us to discriminate between speech and pauses automatically. This task is often called \emph{voice activation detection} (VAD). Here we demonstrate the \texttt{LTSF} method of VAD, which looks at the Long Term Spectral Flatness. Typical speech does not have a flat spectrum (e.g.~Ch.\ref{ch-LPC}), so whenever the spectrum is flat (according to some threshold of flatness), it may not be speech.
+
+\protect\phantomsection\label{box-LTSF}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Open the speech recording to analyze as a Sound object (see §\ref{sec:praatopen}).
+\item
+  Choose the button \texttt{Annotate\ \textgreater{}} and then choose \texttt{To\ TextGrid\ (speech\ activity,\ LTSF)...}
+  Leave the numerical parameters at their standard values, and press \texttt{OK}.
+  The LTSF speech activity detector will create a TextGrid to store the resulting annotation. See §\ref{sec:textgrids} for help about TextGrids).
+\item
+  Select \emph{both} the Sound and corresponding TextGrid objects; in order to select multiple objects from the list, press \texttt{Command} while selecting objects.
+\item
+  Choose the button labeled \texttt{View\ \&\ Edit}; this will open a TextGridEditor window. For details about the TextGridEditor, see §\ref{sec:howtoannotate} and references given there.
+  Check the results of speech activity detection, and re-do the analysis with different (nonstandard) values if necessary.
+\end{enumerate}
+
+Figure \ref{fig:s179f1wolf} shows an example of a TextGrid annotating speech activity; it shows an oscillogram of 11.5 seconds of speech (S) and intermediate pauses (P).
+
+\begin{figure}
+
+{\centering \includegraphics{figures/s179f1wolf} 
+
+}
+
+\caption{Speech activity as detected using LTSF method, discriminating between speech (S) and pauses (P).}\label{fig:s179f1wolf}
+\end{figure}
+
+\protect\phantomsection\label{box-s344f5_pausing_2}
+The oscillogram and annotation in Fig.\ref{fig:s179f1wolf} shows part of a spoken sentence, taken from the interview recording named \texttt{s179f1\_1.wav} from the LUCEA corpus. The sentence is taken from the ``wolf story'' part of the interview. For details about the corpus, see \citet{Orr_Quené_2017}.
+
+\protect\phantomsection\label{box-Queryintervaltier}
+From the TextGrid containing the speech activity results, we can now easily retrieve the number and duration of pauses.
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Select the TextGrid containing the speech activity results. Here we will assume that speech has been labeled as ``S'' and pauses as ``P'', as above.
+\item
+  To obtain the total duration:
+  \texttt{Query\ \textgreater{}\ Query\ time\ domain...\ \textgreater{}\ Get\ total\ duration}.
+\item
+  To obtain the number of pauses:
+  \texttt{Query\ \textgreater{}\ Query\ interval\ tier\ \textgreater{}\ Count\ intervals\ where...}
+  Enter the appropriate tier number and the label for pauses. The number of matching intervals is reported in the Info window.
+\item
+  To obtain the duration of the pauses:
+  \texttt{Query\ \textgreater{}\ Query\ interval\ tier\ \textgreater{}\ Get\ total\ duration\ of\ intervals\ where...}
+  Enter the appropriate tier number and the label for pauses. The total duration of matching intervals is reported in the Info window.
+\end{enumerate}
+
+From the resulting output we can easily calculate the pausing measures for this particular recording:
+
+\begin{itemize}
+\tightlist
+\item
+  21 pauses in \(57.591\) seconds gives 0.36 pauses per second of total time;
+\item
+  21 pauses in \(49.32\) seconds of speech time gives 0.42 pauses per second of speech time;
+\item
+  average duration of pauses is \(8.271/21 = 0.393\) s;
+\item
+  average duration of speech intervals (between pauses) is \(49.32/20 = 2.466\) s;
+\item
+  pause time makes up 14\% of the total time (\(8.271/57.591\)), which is well within the range of 10\% to 15\% reported in phonetics textbooks \citep[e.g.,][p.76]{Raphael_Borden_Harris_2007}.
+\end{itemize}
+
+\subsection{Tempo}\label{tempo}
+
+Figure \ref{fig:s344f5-pausing} shows a sentence from a monologue (with preceding inhalation pause). The speaker pauses for 0.580 seconds in the middle of this sentence, possibly to search for the appropriate words to continue.
+
+\begin{figure}
+
+{\centering \includegraphics{figures/s344f5_formal_fragment} 
+
+}
+
+\caption{Oscillogram and annotation of the sentence *Yeah you can you can really see how.... how diff'rent th'approaches of the students involv'd were.*}\label{fig:s344f5-pausing}
+\end{figure}
+
+\protect\phantomsection\label{box-s344f5_pausing}
+The oscillogram and annotation in Fig.\ref{fig:s344f5-pausing} shows a spoken sentence, taken from the interview recording named \texttt{s344f5\_1.wav} from the LUCEA corpus. The sentence is taken from the formal monologue part of the interview. For details about the corpus, see \citet{Orr_Quené_2017}. Some vowels are strongly reduced, as indicated in the caption. The first phrase contains 9 realized syllables, and the second phrase 13.
+
+The durations of the pauses and phrases of the target fragment are listed below. In practice, such tables will contain many more rows of data.
+
+\begin{verbatim}
+1.132 pause  1   1.132  
+1.659 phrase 1            1.659    8
+0.580 pause  2   0.580
+3.603 phrase 2            3.603   13
+6.974 total      1.712    5.262   21
+\end{verbatim}
+
+From this table, we may calculate that the \textbf{speaking rate} or \textbf{speech rate} or \textbf{tempo} (including pause time) is 21 syllables in 6.974 seconds, or 3.0 syllables per second. The \textbf{articulation rate} (excluding pause time) is 21 syllables in 5.262 seconds, or 4.0 syllables per second.
+
+In order to measure tempo in syllables per second, we need to count the syllables in a speech fragment. This tedious task may be delegated to a \emph{script}: a set of Praat commands running automatically. Several related scripts are available for measuring tempo: the most recent version is named \texttt{tempobyinterval} \citep{Quené_2022}, based on \citet{DeJong_Wempe_2009}. The script searches for peaks in the intensity contour.
+
+Using a web browser, download the script file (e.g.\texttt{tempobyinterval.praat}), and save it in a logical place on your computer.
+
+\protect\phantomsection\label{box-tempo-script}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  In the top menu of Praat, choose \texttt{Open\ script\ file...} and open the script file that you've just saved. This will open a Script window with its own menu buttons.
+\item
+  In the Objects window, make sure that two\footnote{Some versions of the script require only a Sound object to be selected.} related objects, Sound and TextGrid, are selected.
+  The TextGrid could be the result of the Praat's speech activity detection, see \hyperref[box-LTSF]{the LTSF box} above.
+\item
+  In the top menu bar of the Script window, choose \texttt{Run}.
+\item
+  The script will write results in the Info window, see the example output below for the current example (Fig.\ref{fig:s344f5-pausing}).
+\item
+  To save the output from the Info window, choose \texttt{File\ \textgreater{}\ Save\ as...}.
+\end{enumerate}
+
+\begin{verbatim}
+# for entire Sound:
+# sound, textgrid, nsyll (syll), dur (s), tempo (syll/s), ASD (s/syll)
+s344f51_formal_fragment, s344f51_formal_fragment, 18, 6.974, 2.58, 0.387
+# 
+# for intervals on tier 1 (union):
+# sound, textgrid, intervaltier, interval, label, nsyll, dur, tempo (syll/s), ASD (s/syll)
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 1, S, 0, 0.482, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 2, P, 0, 0.660, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 3, S, 7, 1.690, 4.14, 0.241
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 4, P, 0, 0.350, 0, 0
+s344f51_formal_fragment, s344f51_formal_fragment, 1, 5, S, 11, 3.792, 2.90, 0.345
+\end{verbatim}
+
+Two notes on using the script \texttt{tempobyinterval} for tempo measurements:
+(1) The number of syllables reported by these scripts, and hence the tempo calculated, may deviate from your manual count: the script may have missed weak syllables or may have added spurious syllables; hence some manual correction may be required.
+(2) The script named \texttt{tempobyinterval} currently does not know which \texttt{tier} in the TextGrid contains the relevant interval information, as this may depend on your workflow. First inspect your TextGrid (first select, then \texttt{View}, see §\ref{sec:textgrids}) and note the tier number of the interval tier you want to use. Then return to the script window, and update line \textbf{316} in the script as needed: the command in this line sets the \emph{tier number} of the target \emph{interval tier}.
+
+\section{Durations}\label{durations}
+
+\section{Frequency (pitch)}\label{frequency-pitch}
+
+\section{Intensity}\label{intensity}
+
+\section{Stresses and accents}\label{stresses-and-accents}
+
+\section{Rhythm}\label{rhythm}
+
+\section{Voice quality}\label{voice-quality}
+
 \appendix
 
 
 \chapter{What to say?}\label{app-saywhat}
 
-\section{Introduction}\label{introduction-2}
+\section{Introduction}\label{introduction-3}
 
 What should the human talker (such as yourself, perhaps) say for a speech recording? That question is not trivial, and the answer depends strongly on the purpose of your recording, and hence (typically) on your research question.
 
@@ -2023,11 +2221,12 @@ The rainbow is a division of white light into many beautiful colors.
 These take the shape of a long round arch with its path high above, and its two ends apparently beyond the horizon.
 There is, according to legend, a boiling pot of gold at one end.
 People look, but no one ever finds it.
-When a man looks for something beyond his reach, his friends say he is looking for the pot of gold at the end of the rainbow. (\ldots)
+When a person looks for something beyond their reach, their friends say they are looking for the pot of gold at the end of the rainbow. (\ldots)
 \end{quote}
 
-Source: Fairbanks, G. (1960). \emph{Voice and articulation drillbook}, 2nd ed.~(pp.124-139). New York: Harper \& Row.\\
-See also: \url{https://www.york.ac.uk/media/languageandlinguistics/documents/currentstudents/linguisticsresources/Standardised-reading.pdf}
+Sources:
+\citet{Dietsch_Mocarski_Hope_Woodruff_McKelvey_2023}, Table 1; \citet{Fairbanks_1960}, pp.124-139.\\
+See also: \href{https://www.york.ac.uk/media/languageandlinguistics/documents/currentstudents/linguisticsresources/Standardised-reading.pdf}{Standardised reading}
 
 \subsubsection{The North Wind and the Sun}\label{the-north-wind-and-the-sun}
 

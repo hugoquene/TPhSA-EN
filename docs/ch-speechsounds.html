@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 5 Speech sounds | Tutorial on Phonetics and Speech Analysis</title>
   <meta name="description" content="Chapter 5 Speech sounds | Tutorial on Phonetics and Speech Analysis." />
-  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 5 Speech sounds | Tutorial on Phonetics and Speech Analysis" />
   <meta property="og:type" content="book" />
@@ -254,10 +254,25 @@ div.csl-indent {
 <li class="chapter" data-level="8.4.1" data-path="ch-LPC.html"><a href="ch-LPC.html#sec:LPC-analysis"><i class="fa fa-check"></i><b>8.4.1</b> LPC analysis</a></li>
 </ul></li>
 </ul></li>
+<li class="chapter" data-level="9" data-path="ch-prosody.html"><a href="ch-prosody.html"><i class="fa fa-check"></i><b>9</b> Prosody</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="ch-prosody.html"><a href="ch-prosody.html#introduction-2"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
+<li class="chapter" data-level="9.2" data-path="ch-prosody.html"><a href="ch-prosody.html#pauses-and-tempo"><i class="fa fa-check"></i><b>9.2</b> Pauses and tempo</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="ch-prosody.html"><a href="ch-prosody.html#pausing"><i class="fa fa-check"></i><b>9.2.1</b> Pausing</a></li>
+<li class="chapter" data-level="9.2.2" data-path="ch-prosody.html"><a href="ch-prosody.html#tempo"><i class="fa fa-check"></i><b>9.2.2</b> Tempo</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="ch-prosody.html"><a href="ch-prosody.html#durations"><i class="fa fa-check"></i><b>9.3</b> Durations</a></li>
+<li class="chapter" data-level="9.4" data-path="ch-prosody.html"><a href="ch-prosody.html#frequency-pitch"><i class="fa fa-check"></i><b>9.4</b> Frequency (pitch)</a></li>
+<li class="chapter" data-level="9.5" data-path="ch-prosody.html"><a href="ch-prosody.html#intensity"><i class="fa fa-check"></i><b>9.5</b> Intensity</a></li>
+<li class="chapter" data-level="9.6" data-path="ch-prosody.html"><a href="ch-prosody.html#stresses-and-accents"><i class="fa fa-check"></i><b>9.6</b> Stresses and accents</a></li>
+<li class="chapter" data-level="9.7" data-path="ch-prosody.html"><a href="ch-prosody.html#rhythm"><i class="fa fa-check"></i><b>9.7</b> Rhythm</a></li>
+<li class="chapter" data-level="9.8" data-path="ch-prosody.html"><a href="ch-prosody.html#voice-quality"><i class="fa fa-check"></i><b>9.8</b> Voice quality</a></li>
+</ul></li>
 <li class="appendix"><span><b>Appendices</b></span></li>
 <li class="chapter" data-level="A" data-path="app-saywhat.html"><a href="app-saywhat.html"><i class="fa fa-check"></i><b>A</b> What to say?</a>
 <ul>
-<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-2"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
+<li class="chapter" data-level="A.1" data-path="app-saywhat.html"><a href="app-saywhat.html#introduction-3"><i class="fa fa-check"></i><b>A.1</b> Introduction</a></li>
 <li class="chapter" data-level="A.2" data-path="app-saywhat.html"><a href="app-saywhat.html#dutch"><i class="fa fa-check"></i><b>A.2</b> Dutch</a>
 <ul>
 <li class="chapter" data-level="A.2.1" data-path="app-saywhat.html"><a href="app-saywhat.html#single-sentences"><i class="fa fa-check"></i><b>A.2.1</b> single sentences</a></li>
@@ -307,7 +322,7 @@ div.csl-indent {
 <p>Almost all physical bodies have a tendency to resonate at their natural frequencies: not only a glass but also a pendulum, a swing, a bridge, all musical instruments, a rope on a flagpole <span class="citation">(<a href="#ref-Minnaert_1970v2">Minnaert 1970, sec. 61</a>)</span>, the column of air in an organ pipe, the volume of air in a hall or venue – and, importantly, also the body of air in the human vocal tract.</p>
 <p>As a first approximation, let us consider a simple straight tube, uniform in diameter over its entire length, filled with air of 37°C, open at one end and having a sound source at the other closed end, as illustrated in Figure <a href="ch-speechsounds.html#fig:onetube">5.1</a>. This is an <em>idealization</em> of e.g. an organ pipe, a flute, or of a human speaker producing a continuous schwa vowel /ə/. (It differs somewhat from a concert hall, in that the tube is open at one end.).</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:onetube"></span>
-<img src="figures/onetube.png" alt="Uniform straight tube of length L, open at one end, and having a sound source at the closed end. After Stevens (1998), Figure 3.8." width="1650" />
+<img src="figures/onetube.png" alt="Uniform straight tube of length L, open at one end, and having a sound source at the closed end. After Stevens (1998), Figure 3.8."  />
 <p class="caption">
 Figure 5.1: Uniform straight tube of length L, open at one end, and having a sound source at the closed end. After Stevens (1998), Figure 3.8.
 </p>
@@ -332,7 +347,7 @@ A female vocal tract is slightly shorter than that of a male speaker (we assume 
 <p>These natural frequencies of the vocal tract are termed its <strong>formants</strong>, a term coined by Ludimar Hermann (1838–1914)<a href="#fn32" class="footnote-ref" id="fnref32"><sup>32</sup></a>.</p>
 <p>Figure <a href="ch-speechsounds.html#fig:uniform-vt-transfer">5.2</a> shows the transfer function and formants of the uniform vocal tract (open at one end) of a male speaker. This figure is to be interpreted like a spectrum (§<a href="complex-sounds-and-spectra.html#sec:spectrum">3.2</a>) or bandpass filter response (Fig.<a href="ch-filtering.html#fig:bandpassfilter">4.3</a>).</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:uniform-vt-transfer"></span>
-<img src="figures/formants_stevens01_b.png" alt="Overall transfer function of the (uniform and open) vocal tract of a male speaker. Adapted from Stevens (1998), Fig.3.3(b); from &lt;https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/acoustics/acoustic-theory-of-speech-production/vocal-tract-resonance&gt;" width="294" />
+<img src="figures/formants_stevens01_b.png" alt="Overall transfer function of the (uniform and open) vocal tract of a male speaker. Adapted from Stevens (1998), Fig.3.3(b); from &lt;https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/acoustics/acoustic-theory-of-speech-production/vocal-tract-resonance&gt;"  />
 <p class="caption">
 Figure 5.2: Overall transfer function of the (uniform and open) vocal tract of a male speaker. Adapted from Stevens (1998), Fig.3.3(b); from <a href="https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/acoustics/acoustic-theory-of-speech-production/vocal-tract-resonance" class="uri">https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/acoustics/acoustic-theory-of-speech-production/vocal-tract-resonance</a>
 </p>
@@ -348,21 +363,21 @@ Figure 5.2: Overall transfer function of the (uniform and open) vocal tract of a
 <p>A special property of the <em>human</em> vocal tract is that is not a fixed tube, such as the one-tube idealization above, but that it can be <em>articulated</em><a href="#fn34" class="footnote-ref" id="fnref34"><sup>34</sup></a> into multiple tubes, with varying shapes and varying cross-sections. This <em>articulation</em> of the vocal tract allows humans to produce many different vowel and consonant sounds, with different phonetic properties. Thus <strong>the articulated and articulating vocal tract allows humans to convey linguistic meaning by means of speech.</strong></p>
 <p>First we look at the two-tube configuration in Figure <a href="ch-speechsounds.html#fig:twotube">5.3</a> <span class="citation">(after <a href="#ref-Stevens_1998">Stevens 1998, figs. 3.13, p.143</a>)</span>; this is similar to the human vocal tract producing a low vowel /ɑ/. Due to the low position of the jaw and the tongue, the pharynx is relatively narrow while the oral cavity is relatively wide. This system of two tubes acts as a single system of two <em>coupled</em> resonators. The natural frequencies depend on the respective lengths <span class="math inline">\(L_1\)</span> and <span class="math inline">\(L_2\)</span> and the respective cross-sections <span class="math inline">\(A_1\)</span> and <span class="math inline">\(A_2\)</span>, that is, the natural frequencies of the narrower tube affect those of the wider tube, and vice versa. This coupling results in a higher <span class="math inline">\(F_1\)</span> and lower <span class="math inline">\(F_2\)</span> for this two-tube configuration <span class="citation">(<a href="#ref-Stevens_1998">Stevens 1998, fig. 3.14</a>)</span>, relative to those for the uniform tube (§<a href="ch-speechsounds.html#sec:onetube">5.2.1</a>). Indeed, for /ɑ/, average formant values are (for males) <span class="math inline">\(F_1=730\)</span> and <span class="math inline">\(F_2=1090\)</span> Hz, and (for females) <span class="math inline">\(F_1=850\)</span> and <span class="math inline">\(F_2=1220\)</span> Hz.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:twotube"></span>
-<img src="figures/twotube.png" alt="Two-tube configuration, with two coupled resonators. After Stevens (1998), Figure 3.13." width="1650" />
+<img src="figures/twotube.png" alt="Two-tube configuration, with two coupled resonators. After Stevens (1998), Figure 3.13, and Johnson (2012), Figure 6.1."  />
 <p class="caption">
-Figure 5.3: Two-tube configuration, with two coupled resonators. After Stevens (1998), Figure 3.13.
+Figure 5.3: Two-tube configuration, with two coupled resonators. After Stevens (1998), Figure 3.13, and Johnson (2012), Figure 6.1.
 </p>
 </div>
 <p>Even more complex is the configuration in Figure <a href="ch-speechsounds.html#fig:threetube">5.4</a> <span class="citation">(after <a href="#ref-Stevens_1998">Stevens 1998, figs. 3.15, p.144</a>)</span>; it is similar to the human vocal tract producing a high vowel /i/. Due to the high and front position of the tongue, the vocal tract is divided (articulated) into a back and a front cavity, with a relatively narrow constriction separating the back and front cavities. The overall length <span class="math inline">\(L\)</span> of the vocal tract remains constant. Each of the three tube sections has its own natural frequencies, which also affect one another, the interaction depending on the lengths and areas of the tube sections. For the configuration shown in Fig.<a href="ch-speechsounds.html#fig:threetube">5.4</a>, the natural frequencies come out as approximately <span class="math inline">\(F_1=300\)</span> Hz (mainly due to constriction), <span class="math inline">\(F_2=1900\)</span> Hz (back cavity), and <span class="math inline">\(F_3=2200\)</span> Hz (front cavity) <span class="citation">(<a href="#ref-Johnson_2012">Johnson 2012, 137</a>)</span> for a male vocal tract.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:threetube"></span>
-<img src="figures/threetube.png" alt="Three-tube configuration, with a back cavity (left), constriction, and front cavity (right). After Johnson (2012), Figure 6.3." width="1650" />
+<img src="figures/threetube.png" alt="Three-tube configuration, with a back cavity (left), constriction, and front cavity (right). After Johnson (2012), Figure 6.3."  />
 <p class="caption">
 Figure 5.4: Three-tube configuration, with a back cavity (left), constriction, and front cavity (right). After Johnson (2012), Figure 6.3.
 </p>
 </div>
 <p>In the spectrum of the recorded /i/ vowel produced by a <em>female</em> speaker, in Fig.<a href="ch-speechsounds.html#fig:speech-spectralslice-i">5.5</a>, we see that harmonics are amplified around formants <span class="math inline">\(F_1 \approx 400\ \textrm{Hz}\)</span> and <span class="math inline">\(F_2 \approx 2600\ \textrm{Hz}\)</span>. The <span class="math inline">\(F_3 \approx 3000\ \textrm{Hz}\)</span> is poorly visible in this spectrum. This formant pattern characterizes an /i/ vowel spoken by an adult female speaker <span class="citation">(<a href="#ref-Peterson_Barney_1952">Peterson and Barney 1952</a>, Table II)</span>.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:speech-spectralslice-i"></span>
-<img src="figures/speech_word_0_210_spectrum.png" alt="Spectral slice of the /i/ vowel in the word *speech*." width="1500" />
+<img src="figures/speech_word_0_210_spectrum.png" alt="Spectral slice of the /i/ vowel in the word *speech*."  />
 <p class="caption">
 Figure 5.5: Spectral slice of the /i/ vowel in the word <em>speech</em>.
 </p>
@@ -410,7 +425,7 @@ Leave other arguments at their default (standard) values. Click <code>OK</code>.
 </ul>
 <p>These source sounds are then modified by the acoustic <strong>filter</strong>, formed by the (part of the) vocal tract that is between the sound source and the outside air. The shape of that (part of the) vocal tract may be varied (articulated), with noticeable and meaningful phonetic effects. The (part of the) vocal tract works as a filter, by means of resonance (§<a href="ch-speechsounds.html#sec:resonance">5.1</a>). Figure <a href="ch-speechsounds.html#fig:source-filter">5.6</a> summarizes the model for the production of vowels with phonation as source sound.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:source-filter"></span>
-<img src="figures/source-filter-theory34-l.jpg" alt="Diagrammatic summary of the source-filter theory of speech production; figure by Perry C. Hanavan, from &lt;https://image.slideserve.com/325813/source-filter-theory34-l.jpg&gt;." width="512" />
+<img src="figures/source-filter-theory34-l.jpg" alt="Diagrammatic summary of the source-filter theory of speech production; figure by Perry C. Hanavan, from &lt;https://image.slideserve.com/325813/source-filter-theory34-l.jpg&gt;."  />
 <p class="caption">
 Figure 5.6: Diagrammatic summary of the source-filter theory of speech production; figure by Perry C. Hanavan, from <a href="https://image.slideserve.com/325813/source-filter-theory34-l.jpg" class="uri">https://image.slideserve.com/325813/source-filter-theory34-l.jpg</a>.
 </p>

@@ -4,7 +4,7 @@
 
 ## Introduction
 
-*Prosody* is the collective term for the 'musical' properties of speech, which are typically established not by the sequence of speech sounds, but over larger units of speech [@Nooteboom_1997]: these are also termed *suprasegmental* properties (or, *suprasegmentals* as a plural noun, @Lehiste_1970). Among these prosodic properties are: \
+*Prosody* is the collective term for the 'musical' properties of speech, which are typically established not by the sequence of speech sounds, but over larger units of speech [@Nooteboom_1997]: these are also termed *suprasegmental* properties, or *suprasegmentals* as a plural noun [@Lehiste_1970]. Among these prosodic properties are: \
 - the distribution of **pauses**, \
 - speech **tempo** (speed, rate), \
 - **durations** of speech sounds (§\@ref(sec:howtoannotate)), \
@@ -28,7 +28,7 @@ In this chapter, we will focus on the measurement and analysis of these prosodic
 Typical speech contains **pauses**, which may serve multiple functions: (1) pauses are used to demarcate linguistic units in spoken language, (2) pauses occur naturally whenever speakers inhale fresh air, (3) speakers may pause their own speech if they need extra preparation time for what they wish to say, (4) rhetorical purposes. (For a review, see @Fletcher_2010). In practice, these functions may interfere: for example, a speaker may pause *within* a linguistic unit (contra 1), perhaps to select the appropriate word (see Fig.\@ref(fig:s344f5-pausing) for an example). Or a speaker may produce a filled pause (contra 2) for some rhetorical or communicative purpose.
 
 Whenever a voiceless plosive (or click) sound is produced, there is a brief silent interval in the speech signal: there is neither voicing at the larynx, nor consonantal sound produced elsewhere in the vocal tract.
-(As an example, see the voiceless plosive [p] in the oscillogram in Fig.\@ref(speech-oscillogram).)
+(As an example, see the voiceless plosive [p] in the oscillogram in Fig.\@ref(fig:speech-oscillogram).)
 Such silent intervals have only a brief duration, however, which makes them different from more deliberate "real" pauses (that are not due to articulation). 
 Phoneticians typically set the threshold at about 0.25 seconds (e.g. @DeJong-Bosker-2013): brief silent intervals shorter than this threshold are regarded as being due to articulatory reasons (and thus as irrelevant for prosody), whereas longer silent intervals are regarded as true pauses that are prosodically, phonetically, and/or communicatively meaningful.  
 
@@ -63,7 +63,7 @@ knitr::include_graphics("figures/s179f1wolf.png")
 
 :::
 
-::: {#box-s344f5_pausing .smallprintbox}
+::: {#box-s344f5_pausing_2 .smallprintbox}
 The oscillogram and annotation in Fig.\@ref(fig:s179f1wolf) shows part of a spoken sentence, taken from the interview recording named `s179f1_1.wav` from the LUCEA corpus. The sentence is taken from the "wolf story" part of the interview. For details about the corpus, see @Orr_Quené_2017. 
 :::
 
@@ -90,7 +90,7 @@ From the resulting output we can easily calculate the pausing measures for this 
 - 21 pauses in $49.32$ seconds of speech time gives 0.42 pauses per second of speech time;
 - average duration of pauses is $8.271/21 = 0.393$ s;
 - average duration of speech intervals (between pauses) is $49.32/20 = 2.466$ s;
-- pause time makes up 14\% of the total time ($8.271/57.591$), close to the value of 10\% to 15\% reported in phonetics texts. 
+- pause time makes up 14\% of the total time ($8.271/57.591$), which is well within the range of 10\% to 15\% reported in phonetics textbooks [e.g., @Raphael_Borden_Harris_2007, p.76].
 
 
 ### Tempo
